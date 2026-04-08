@@ -3,1988 +3,1122 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Data Networks — Interactive Learning</title>
-<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
+<title>Code Your Future — Software Engineering Careers</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Clash+Display:wght@400;500;600;700&family=Cabinet+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-:root {
-  --bg: #0a0a0f;
-  --surface: #12121a;
-  --surface2: #1a1a28;
-  --border: #2a2a40;
-  --accent: #7c6af7;
-  --accent2: #e85d8a;
-  --accent3: #39d9c8;
-  --accent4: #f5a623;
-  --text: #e8e8f0;
-  --muted: #7a7a9a;
-  --white: #ffffff;
-  --l1: #7c6af7;
-  --l2: #e85d8a;
-  --l3: #39d9c8;
-  --l4: #f5a623;
-  --l5: #5de88a;
-  --sidebar-w: 260px;
-}
-
-* { margin: 0; padding: 0; box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body {
-  background: var(--bg);
-  color: var(--text);
-  font-family: 'DM Sans', sans-serif;
-  font-size: 16px;
-  line-height: 1.7;
-  overflow-x: hidden;
-}
-
-/* ── NOISE OVERLAY ── */
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
-  pointer-events: none;
-  z-index: 9999;
-  opacity: 0.4;
-}
-
-/* ── MOBILE TOP BAR ── */
-#topbar {
-  display: none;
-  position: fixed;
-  top: 0; left: 0; right: 0;
-  height: 56px;
-  background: var(--surface);
-  border-bottom: 1px solid var(--border);
-  z-index: 200;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 16px;
-}
-#topbar .tb-title {
-  font-family: 'Syne', sans-serif;
-  font-weight: 800;
-  font-size: 16px;
-  color: var(--white);
-}
-#topbar .tb-logo {
-  font-family: 'Space Mono', monospace;
-  font-size: 9px;
-  color: var(--accent);
-  letter-spacing: 2px;
-}
-#hamburger {
-  width: 40px; height: 40px;
-  background: var(--surface2);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  gap: 5px;
-  cursor: pointer;
-  flex-shrink: 0;
-}
-#hamburger span {
-  width: 18px; height: 2px;
-  background: var(--text);
-  border-radius: 2px;
-  transition: all 0.3s;
-}
-#hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-#hamburger.open span:nth-child(2) { opacity: 0; }
-#hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-
-/* ── SIDEBAR ── */
-#sidebar {
-  position: fixed;
-  left: 0; top: 0; bottom: 0;
-  width: var(--sidebar-w);
-  background: var(--surface);
-  border-right: 1px solid var(--border);
-  display: flex;
-  flex-direction: column;
-  z-index: 150;
-  padding: 28px 0;
-  overflow-y: auto;
-  transition: transform 0.35s cubic-bezier(0.4,0,0.2,1);
-}
-
-.sidebar-brand {
-  padding: 0 24px 28px;
-  border-bottom: 1px solid var(--border);
-  margin-bottom: 20px;
-}
-.sidebar-brand .logo {
-  font-family: 'Space Mono', monospace;
-  font-size: 11px;
-  color: var(--accent);
-  letter-spacing: 3px;
-  text-transform: uppercase;
-  margin-bottom: 6px;
-}
-.sidebar-brand h1 {
-  font-family: 'Syne', sans-serif;
-  font-size: 20px;
-  font-weight: 800;
-  color: var(--white);
-  line-height: 1.2;
-}
-.nav-section-label {
-  font-family: 'Space Mono', monospace;
-  font-size: 9px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  color: var(--muted);
-  padding: 0 24px;
-  margin-bottom: 8px;
-}
-.nav-item {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 11px 24px;
-  cursor: pointer;
-  transition: all 0.2s;
-  border-left: 3px solid transparent;
-  text-decoration: none;
-  color: var(--muted);
-  font-size: 14px;
-}
-.nav-item:hover { background: var(--surface2); color: var(--text); }
-.nav-item.active {
-  color: var(--white);
-  border-left-color: var(--accent);
-  background: rgba(124,106,247,0.08);
-}
-.nav-dot {
-  width: 8px; height: 8px;
-  border-radius: 50%;
-  flex-shrink: 0;
-}
-.progress-bar {
-  margin: auto 24px 0;
-  padding-top: 20px;
-  border-top: 1px solid var(--border);
-}
-.progress-label {
-  font-family: 'Space Mono', monospace;
-  font-size: 10px;
-  color: var(--muted);
-  letter-spacing: 1px;
-  margin-bottom: 8px;
-}
-.progress-track {
-  height: 4px;
-  background: var(--border);
-  border-radius: 2px;
-  overflow: hidden;
-}
-.progress-fill {
-  height: 100%;
-  background: linear-gradient(90deg, var(--accent), var(--accent2));
-  border-radius: 2px;
-  transition: width 0.5s ease;
-  width: 0%;
-}
-
-/* Overlay for mobile sidebar */
-#overlay {
-  display: none;
-  position: fixed;
-  inset: 0;
-  background: rgba(0,0,0,0.6);
-  z-index: 140;
-  backdrop-filter: blur(2px);
-}
-#overlay.show { display: block; }
-
-/* ── MAIN ── */
-#main {
-  margin-left: var(--sidebar-w);
-  min-height: 100vh;
-}
-
-/* ── HERO ── */
-#hero {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding: 80px 80px;
-  position: relative;
-  overflow: hidden;
-}
-#hero::before {
-  content: '';
-  position: absolute;
-  top: -200px; right: -200px;
-  width: 700px; height: 700px;
-  background: radial-gradient(circle, rgba(124,106,247,0.15) 0%, transparent 70%);
-  pointer-events: none;
-}
-#hero::after {
-  content: '';
-  position: absolute;
-  bottom: -100px; left: 200px;
-  width: 500px; height: 500px;
-  background: radial-gradient(circle, rgba(232,93,138,0.1) 0%, transparent 70%);
-  pointer-events: none;
-}
-.hero-tag {
-  font-family: 'Space Mono', monospace;
-  font-size: 11px;
-  letter-spacing: 3px;
-  color: var(--accent);
-  text-transform: uppercase;
-  margin-bottom: 24px;
-  animation: fadeUp 0.6s ease both;
-}
-.hero-title {
-  font-family: 'Syne', sans-serif;
-  font-size: clamp(40px, 6vw, 88px);
-  font-weight: 800;
-  line-height: 1.0;
-  color: var(--white);
-  margin-bottom: 24px;
-  animation: fadeUp 0.6s ease 0.1s both;
-}
-.hero-title span {
-  background: linear-gradient(135deg, var(--accent), var(--accent2));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-.hero-desc {
-  font-size: 18px;
-  color: var(--muted);
-  max-width: 560px;
-  margin-bottom: 48px;
-  animation: fadeUp 0.6s ease 0.2s both;
-}
-.hero-cards {
-  display: flex;
-  gap: 12px;
-  flex-wrap: wrap;
-  animation: fadeUp 0.6s ease 0.3s both;
-}
-.lesson-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 18px 20px;
-  cursor: pointer;
-  transition: all 0.3s;
-  min-width: 140px;
-  position: relative;
-  overflow: hidden;
-}
-.lesson-card::before {
-  content: '';
-  position: absolute;
-  top: 0; left: 0; right: 0;
-  height: 3px;
-}
-.lesson-card:nth-child(1)::before { background: var(--l1); }
-.lesson-card:nth-child(2)::before { background: var(--l2); }
-.lesson-card:nth-child(3)::before { background: var(--l3); }
-.lesson-card:nth-child(4)::before { background: var(--l4); }
-.lesson-card:nth-child(5)::before { background: var(--l5); }
-.lesson-card:hover {
-  transform: translateY(-4px);
-  border-color: var(--accent);
-  box-shadow: 0 20px 40px rgba(0,0,0,0.4);
-}
-.lesson-card .num {
-  font-family: 'Space Mono', monospace;
-  font-size: 10px;
-  color: var(--muted);
-  margin-bottom: 6px;
-}
-.lesson-card h3 {
-  font-family: 'Syne', sans-serif;
-  font-weight: 700;
-  font-size: 13px;
-  color: var(--white);
-}
-
-/* ── LESSONS ── */
-.lesson-section {
-  padding: 72px 80px;
-  border-top: 1px solid var(--border);
-  position: relative;
-  overflow: hidden;
-}
-.lesson-section::before {
-  content: attr(data-num);
-  position: absolute;
-  top: 40px; right: 60px;
-  font-family: 'Syne', sans-serif;
-  font-size: 160px;
-  font-weight: 800;
-  color: rgba(255,255,255,0.02);
-  line-height: 1;
-  pointer-events: none;
-}
-.lesson-header {
-  display: flex;
-  align-items: flex-start;
-  gap: 20px;
-  margin-bottom: 48px;
-}
-.lesson-badge {
-  width: 52px; height: 52px;
-  border-radius: 14px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: 'Syne', sans-serif;
-  font-weight: 800;
-  font-size: 20px;
-  color: var(--white);
-  flex-shrink: 0;
-}
-.lesson-header h2 {
-  font-family: 'Syne', sans-serif;
-  font-weight: 800;
-  font-size: clamp(24px, 4vw, 34px);
-  color: var(--white);
-  line-height: 1.1;
-}
-.lesson-header p {
-  color: var(--muted);
-  font-size: 15px;
-  margin-top: 6px;
-}
-
-/* ── CONCEPT CARDS ── */
-.concept-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 16px;
-  margin-bottom: 40px;
-}
-.concept-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 24px;
-  transition: all 0.3s;
-  opacity: 0;
-  transform: translateY(20px);
-}
-.concept-card.visible { opacity: 1; transform: translateY(0); }
-.concept-card:hover {
-  border-color: rgba(124,106,247,0.4);
-  box-shadow: 0 8px 32px rgba(0,0,0,0.3);
-}
-.concept-card .icon {
-  font-size: 26px;
-  margin-bottom: 12px;
-  display: block;
-}
-.concept-card h4 {
-  font-family: 'Syne', sans-serif;
-  font-weight: 700;
-  font-size: 15px;
-  color: var(--white);
-  margin-bottom: 8px;
-}
-.concept-card p {
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 1.65;
-}
-.concept-card .tag {
-  display: inline-block;
-  background: rgba(124,106,247,0.15);
-  color: var(--accent);
-  font-family: 'Space Mono', monospace;
-  font-size: 10px;
-  padding: 3px 10px;
-  border-radius: 20px;
-  margin-top: 12px;
-  letter-spacing: 1px;
-}
-
-/* ── HIGHLIGHT BLOCKS ── */
-.highlight-block {
-  background: linear-gradient(135deg, rgba(124,106,247,0.08), rgba(232,93,138,0.05));
-  border: 1px solid rgba(124,106,247,0.25);
-  border-radius: 14px;
-  padding: 24px 28px;
-  margin: 28px 0;
-  position: relative;
-}
-.highlight-block::before {
-  content: '';
-  position: absolute;
-  left: 0; top: 20%; bottom: 20%;
-  width: 3px;
-  background: linear-gradient(var(--accent), var(--accent2));
-  border-radius: 2px;
-}
-.highlight-block h4 {
-  font-family: 'Syne', sans-serif;
-  font-weight: 700;
-  color: var(--white);
-  margin-bottom: 10px;
-  font-size: 16px;
-}
-.highlight-block p, .highlight-block li {
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 1.7;
-}
-.highlight-block ul { padding-left: 18px; }
-.highlight-block li { margin-bottom: 6px; }
-
-/* ── TABLE ── */
-.table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 24px 0; border-radius: 12px; border: 1px solid var(--border); }
-.data-table {
-  width: 100%;
-  min-width: 500px;
-  border-collapse: collapse;
-  font-size: 14px;
-}
-.data-table th {
-  font-family: 'Space Mono', monospace;
-  font-size: 10px;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-  color: var(--muted);
-  padding: 12px 16px;
-  text-align: left;
-  border-bottom: 1px solid var(--border);
-  background: var(--surface);
-  white-space: nowrap;
-}
-.data-table td {
-  padding: 13px 16px;
-  border-bottom: 1px solid rgba(255,255,255,0.04);
-  color: var(--text);
-}
-.data-table tr:last-child td { border-bottom: none; }
-.data-table tr:hover td { background: rgba(255,255,255,0.02); }
-.pill {
-  display: inline-block;
-  padding: 3px 12px;
-  border-radius: 20px;
-  font-size: 11px;
-  font-family: 'Space Mono', monospace;
-}
-
-/* ── DIAGRAM BOX ── */
-.diagram-box {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 28px;
-  margin: 28px 0;
-  overflow-x: auto;
-}
-.diagram-box h4 {
-  font-family: 'Syne', sans-serif;
-  font-weight: 700;
-  font-size: 15px;
-  color: var(--white);
-  margin-bottom: 24px;
-}
-
-/* ── OSI LAYERS ── */
-.osi-layers {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  max-width: 500px;
-  margin: 0 auto;
-}
-.osi-layer {
-  display: flex;
-  align-items: center;
-  border-radius: 8px;
-  overflow: hidden;
-  height: 52px;
-  cursor: pointer;
-  transition: transform 0.2s, box-shadow 0.2s;
-}
-.osi-layer:hover {
-  transform: translateX(6px);
-  box-shadow: -4px 0 20px rgba(0,0,0,0.3);
-}
-.osi-layer .num-col {
-  width: 44px;
-  height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: 'Space Mono', monospace;
-  font-weight: 700;
-  font-size: 14px;
-  color: var(--white);
-  flex-shrink: 0;
-}
-.osi-layer .label-col {
-  flex: 1;
-  padding: 0 16px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  background: rgba(255,255,255,0.04);
-  gap: 8px;
-}
-.osi-layer .layer-name {
-  font-family: 'Syne', sans-serif;
-  font-weight: 600;
-  font-size: 14px;
-  color: var(--white);
-}
-.osi-layer .layer-example {
-  font-family: 'Space Mono', monospace;
-  font-size: 10px;
-  color: var(--muted);
-  text-align: right;
-}
-
-/* ── QUIZ ── */
-.quiz-section {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 18px;
-  padding: 32px;
-  margin: 40px 0;
-}
-.quiz-section h3 {
-  font-family: 'Syne', sans-serif;
-  font-weight: 800;
-  font-size: 22px;
-  color: var(--white);
-  margin-bottom: 8px;
-}
-.quiz-section .quiz-subtitle {
-  color: var(--muted);
-  font-size: 13px;
-  margin-bottom: 28px;
-  font-family: 'Space Mono', monospace;
-}
-.quiz-q { margin-bottom: 24px; display: none; }
-.quiz-q.active { display: block; }
-.quiz-q p {
-  font-size: 17px;
-  color: var(--text);
-  margin-bottom: 16px;
-  font-weight: 500;
-  line-height: 1.5;
-}
-.quiz-options {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-.quiz-opt {
-  background: var(--surface2);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 14px 16px;
-  cursor: pointer;
-  transition: all 0.2s;
-  font-size: 14px;
-  text-align: left;
-  color: var(--text);
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  line-height: 1.4;
-}
-.quiz-opt:hover { border-color: var(--accent); background: rgba(124,106,247,0.06); }
-.quiz-opt.correct { border-color: var(--accent3); background: rgba(57,217,200,0.1); color: var(--accent3); }
-.quiz-opt.wrong { border-color: var(--accent2); background: rgba(232,93,138,0.1); color: var(--accent2); }
-.quiz-opt .opt-letter {
-  width: 28px; height: 28px;
-  border-radius: 8px;
-  background: var(--border);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: 'Space Mono', monospace;
-  font-size: 11px;
-  font-weight: 700;
-  flex-shrink: 0;
-}
-.quiz-feedback {
-  margin-top: 16px;
-  padding: 14px 16px;
-  border-radius: 10px;
-  font-size: 14px;
-  display: none;
-  line-height: 1.6;
-}
-.quiz-feedback.show { display: block; }
-.quiz-feedback.correct-fb { background: rgba(57,217,200,0.1); color: var(--accent3); border: 1px solid rgba(57,217,200,0.3); }
-.quiz-feedback.wrong-fb { background: rgba(232,93,138,0.1); color: var(--accent2); border: 1px solid rgba(232,93,138,0.3); }
-.quiz-nav {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-top: 24px;
-  flex-wrap: wrap;
-}
-.btn {
-  padding: 12px 24px;
-  border-radius: 10px;
-  border: none;
-  cursor: pointer;
-  font-family: 'Syne', sans-serif;
-  font-weight: 600;
-  font-size: 14px;
-  transition: all 0.2s;
-}
-.btn-primary { background: var(--accent); color: var(--white); }
-.btn-primary:hover { background: #9180ff; transform: translateY(-2px); }
-.btn-ghost { background: transparent; color: var(--muted); border: 1px solid var(--border); }
-.btn-ghost:hover { color: var(--text); border-color: var(--text); }
-.quiz-counter {
-  font-family: 'Space Mono', monospace;
-  font-size: 12px;
-  color: var(--muted);
-  margin-left: auto;
-}
-.quiz-score { text-align: center; padding: 20px; display: none; }
-.quiz-score.show { display: block; }
-.quiz-score .score-num {
-  font-family: 'Syne', sans-serif;
-  font-size: 64px;
-  font-weight: 800;
-  background: linear-gradient(135deg, var(--accent), var(--accent2));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-/* ── SECTION DIVIDER ── */
-.section-divider {
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--border), transparent);
-  margin: 48px 0;
-}
-
-/* ── STEPS ── */
-.steps { display: flex; flex-direction: column; gap: 0; margin: 24px 0; }
-.step {
-  display: flex;
-  gap: 16px;
-  padding-bottom: 24px;
-  position: relative;
-}
-.step:not(:last-child)::before {
-  content: '';
-  position: absolute;
-  left: 19px; top: 40px;
-  width: 2px;
-  bottom: 0;
-  background: var(--border);
-}
-.step-num {
-  width: 40px; height: 40px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: 'Space Mono', monospace;
-  font-weight: 700;
-  font-size: 13px;
-  color: var(--white);
-  flex-shrink: 0;
-}
-.step-body h5 {
-  font-family: 'Syne', sans-serif;
-  font-weight: 700;
-  font-size: 15px;
-  color: var(--white);
-  margin-bottom: 4px;
-  padding-top: 8px;
-}
-.step-body p { color: var(--muted); font-size: 14px; }
-
-/* ── COMPARE ── */
-.compare { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 24px 0; }
-.compare-col {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  overflow: hidden;
-}
-.compare-head {
-  padding: 14px 18px;
-  font-family: 'Syne', sans-serif;
-  font-weight: 700;
-  font-size: 14px;
-  color: var(--white);
-  line-height: 1.4;
-}
-.compare-body { padding: 14px 18px; }
-.compare-row {
-  display: flex;
-  gap: 10px;
-  padding: 8px 0;
-  border-bottom: 1px solid rgba(255,255,255,0.04);
-  font-size: 13px;
-}
-.compare-row:last-child { border-bottom: none; }
-.compare-row .dot { width: 6px; height: 6px; border-radius: 50%; margin-top: 7px; flex-shrink: 0; }
-.compare-row p { color: var(--muted); }
-.compare-row strong { color: var(--text); }
-
-/* ── KEYWORD ── */
-.kw {
-  color: var(--accent3);
-  font-family: 'Space Mono', monospace;
-  font-size: 0.85em;
-  background: rgba(57,217,200,0.1);
-  padding: 1px 7px;
-  border-radius: 4px;
-}
-code {
-  font-family: 'Space Mono', monospace;
-  font-size: 0.85em;
-  background: rgba(255,255,255,0.06);
-  padding: 1px 6px;
-  border-radius: 4px;
-  color: var(--accent4);
-}
-
-/* ── SECTION H3 ── */
-.sh3 {
-  font-family: 'Syne', sans-serif;
-  font-weight: 700;
-  font-size: 20px;
-  color: var(--white);
-  margin: 40px 0 20px;
-}
-.sh3:first-of-type { margin-top: 0; }
-
-/* ── BACK TO TOP ── */
-#back-top {
-  position: fixed;
-  bottom: 24px; right: 24px;
-  width: 48px; height: 48px;
-  background: var(--accent);
-  border-radius: 12px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  opacity: 0;
-  transform: translateY(10px);
-  transition: all 0.3s;
-  z-index: 200;
-  font-size: 18px;
-  color: white;
-  border: none;
-  box-shadow: 0 4px 20px rgba(124,106,247,0.4);
-}
-#back-top.visible { opacity: 1; transform: translateY(0); }
-#back-top:hover { background: #9180ff; }
-
-/* ── ANIMATIONS ── */
-@keyframes fadeUp {
-  from { opacity: 0; transform: translateY(24px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-/* ── ETHERNET FRAME ── */
-.eth-frame { display: flex; gap: 4px; align-items: stretch; margin-top: 12px; flex-wrap: wrap; }
-.eth-cell {
-  border-radius: 8px;
-  padding: 12px 8px;
-  text-align: center;
-  min-width: 70px;
-}
-.eth-cell .ec-bytes {
-  font-family: 'Space Mono', monospace;
-  font-size: 9px;
-  color: var(--muted);
-  margin-bottom: 6px;
-}
-.eth-cell .ec-name { font-size: 12px; font-weight: 600; color: var(--white); }
-.eth-cell .ec-desc { font-size: 11px; color: var(--muted); margin-top: 4px; }
-
-/* ── MOBILE RESPONSIVE ── */
-@media (max-width: 768px) {
-  #topbar { display: flex; }
-  #sidebar {
-    top: 56px;
-    transform: translateX(-100%);
-    padding-top: 16px;
+  :root {
+    --bg: #0a0a0f;
+    --surface: #13131a;
+    --surface2: #1c1c28;
+    --border: rgba(255,255,255,0.07);
+    --accent: #7c5cfc;
+    --accent2: #00d2ff;
+    --accent3: #ff6b6b;
+    --accent4: #ffd166;
+    --text: #f0f0f8;
+    --muted: rgba(240,240,248,0.5);
+    --mono: 'Space Mono', monospace;
+    --display: 'Clash Display', sans-serif;
+    --body: 'Cabinet Grotesk', sans-serif;
   }
-  #sidebar.open { transform: translateX(0); }
-  #main {
-    margin-left: 0;
-    padding-top: 56px;
-  }
-  #hero {
-    padding: 48px 20px;
-    min-height: auto;
-    padding-top: 64px;
-  }
-  .hero-title { font-size: clamp(36px, 10vw, 56px); }
-  .hero-desc { font-size: 16px; margin-bottom: 32px; }
-  .hero-cards { gap: 10px; }
-  .lesson-card { min-width: calc(50% - 5px); padding: 14px 16px; }
-  .lesson-section {
-    padding: 48px 20px;
-  }
-  .lesson-section::before { display: none; }
-  .lesson-header { gap: 14px; margin-bottom: 32px; }
-  .lesson-badge { width: 44px; height: 44px; font-size: 17px; border-radius: 12px; }
-  .concept-grid { grid-template-columns: 1fr; gap: 12px; }
-  .concept-card { padding: 20px; opacity: 1; transform: none; }
-  .compare { grid-template-columns: 1fr; }
-  .highlight-block { padding: 20px 20px 20px 24px; }
-  .diagram-box { padding: 20px; }
-  .osi-layer .layer-example { display: none; }
-  .quiz-section { padding: 24px 18px; }
-  .quiz-q p { font-size: 15px; }
-  .quiz-opt { padding: 12px 14px; font-size: 13px; }
-  .quiz-counter { width: 100%; text-align: right; margin-left: 0; }
-  .quiz-score .score-num { font-size: 52px; }
-  .section-divider { margin: 32px 0; }
-  #back-top { bottom: 16px; right: 16px; }
-  .sh3 { font-size: 18px; }
-  .eth-frame { gap: 6px; }
-  .eth-cell { flex: 1; min-width: 60px; }
-  .steps .step { gap: 12px; }
-}
 
-@media (max-width: 480px) {
-  .hero-cards { flex-direction: column; }
-  .lesson-card { min-width: 100%; }
-  .lesson-header { flex-direction: column; gap: 12px; }
-}
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-/* Smooth transition for concept cards on mobile */
-@media (max-width: 768px) {
-  .concept-card { transition: opacity 0.3s ease, transform 0.3s ease, border-color 0.2s, box-shadow 0.2s; }
-}
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--body);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── grid dots background ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: radial-gradient(circle, rgba(124,92,252,0.12) 1px, transparent 1px);
+    background-size: 32px 32px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── glowing orbs ── */
+  .orb {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(80px);
+    pointer-events: none;
+    z-index: 0;
+    animation: drift 12s ease-in-out infinite alternate;
+  }
+  .orb1 { width: 400px; height: 400px; background: rgba(124,92,252,0.18); top: -100px; left: -100px; }
+  .orb2 { width: 300px; height: 300px; background: rgba(0,210,255,0.12); bottom: 100px; right: -80px; animation-delay: -4s; }
+  .orb3 { width: 200px; height: 200px; background: rgba(255,107,107,0.1); top: 50%; left: 50%; animation-delay: -8s; }
+
+  @keyframes drift {
+    from { transform: translate(0,0) scale(1); }
+    to   { transform: translate(30px,20px) scale(1.05); }
+  }
+
+  /* ── content layer ── */
+  .page { position: relative; z-index: 1; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 4rem 2rem;
+  }
+
+  .hero-eyebrow {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--accent2);
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s forwards;
+  }
+
+  .hero h1 {
+    font-family: var(--display);
+    font-size: clamp(3rem, 8vw, 7rem);
+    font-weight: 700;
+    line-height: 1.0;
+    letter-spacing: -0.03em;
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.4s forwards;
+  }
+
+  .hero h1 span.grad {
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-sub {
+    font-size: 1.25rem;
+    color: var(--muted);
+    max-width: 560px;
+    line-height: 1.6;
+    margin-bottom: 3rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.6s forwards;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.8s forwards;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    padding: 14px 32px;
+    border-radius: 100px;
+    font-family: var(--body);
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(124,92,252,0.4); }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 14px 32px;
+    border-radius: 100px;
+    font-family: var(--body);
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+  }
+  .btn-ghost:hover { background: var(--surface2); border-color: rgba(255,255,255,0.2); }
+
+  /* ── scroll hint ── */
+  .scroll-hint {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    opacity: 0;
+    animation: fadeUp 0.8s 1.2s forwards;
+  }
+  .scroll-hint span { font-family: var(--mono); font-size: 10px; color: var(--muted); letter-spacing: 0.15em; }
+  .scroll-line { width: 1px; height: 40px; background: linear-gradient(to bottom, var(--muted), transparent); animation: scrollPulse 2s ease-in-out infinite; }
+  @keyframes scrollPulse { 0%,100%{opacity:0.3;transform:scaleY(1)} 50%{opacity:1;transform:scaleY(1.2)} }
+
+  /* ── QUIZ SECTION ── */
+  .quiz-section {
+    padding: 6rem 2rem;
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .section-tag {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: rgba(124,92,252,0.12);
+    border: 1px solid rgba(124,92,252,0.25);
+    padding: 5px 14px;
+    border-radius: 100px;
+    margin-bottom: 1.5rem;
+  }
+
+  .section-title {
+    font-family: var(--display);
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 1rem;
+  }
+
+  .section-sub {
+    color: var(--muted);
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin-bottom: 3rem;
+  }
+
+  /* quiz cards */
+  .quiz-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .quiz-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.5rem 1rem;
+    cursor: pointer;
+    transition: border-color 0.25s, background 0.25s, transform 0.2s;
+    text-align: center;
+  }
+  .quiz-card:hover { border-color: var(--accent); background: var(--surface2); transform: translateY(-3px); }
+  .quiz-card.selected { border-color: var(--accent); background: rgba(124,92,252,0.15); }
+
+  .quiz-card .qicon {
+    font-size: 2rem;
+    margin-bottom: 0.75rem;
+    display: block;
+  }
+  .quiz-card .qlabel {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+    line-height: 1.3;
+  }
+
+  #quiz-result {
+    display: none;
+    background: var(--surface);
+    border: 1px solid rgba(124,92,252,0.4);
+    border-radius: 20px;
+    padding: 2rem;
+    text-align: left;
+    animation: fadeUp 0.5s forwards;
+  }
+
+  /* ── CAREERS GRID ── */
+  .careers-section {
+    padding: 6rem 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    margin-bottom: 3rem;
+  }
+
+  .filter-btn {
+    font-family: var(--body);
+    font-size: 13px;
+    font-weight: 500;
+    padding: 7px 18px;
+    border-radius: 100px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .filter-btn:hover, .filter-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+
+  .careers-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.25rem;
+  }
+
+  .career-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 1.75rem;
+    cursor: pointer;
+    transition: border-color 0.3s, transform 0.3s, background 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .career-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--card-color, var(--accent)), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .career-card:hover {
+    border-color: var(--card-color, var(--accent));
+    transform: translateY(-4px);
+    background: var(--surface2);
+  }
+  .career-card:hover::before { opacity: 1; }
+
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1rem;
+  }
+
+  .card-emoji { font-size: 2rem; }
+
+  .card-badge {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 100px;
+    border: 1px solid;
+  }
+
+  .card-title {
+    font-family: var(--display);
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+    line-height: 1.2;
+  }
+
+  .card-sub {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.4;
+    margin-bottom: 1.25rem;
+  }
+
+  .card-salary {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--accent2);
+    margin-bottom: 1rem;
+  }
+
+  .card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .tag {
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 100px;
+    background: rgba(255,255,255,0.05);
+    color: var(--muted);
+  }
+
+  /* ── hidden detail cards ── */
+  .career-card.hidden { display: none; }
+
+  /* ── DETAIL MODAL ── */
+  .modal-wrap {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+  }
+  .modal-wrap.open { display: flex; }
+
+  .modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.75);
+    backdrop-filter: blur(4px);
+  }
+
+  .modal-box {
+    position: relative;
+    background: var(--surface);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 24px;
+    padding: 2.5rem;
+    max-width: 560px;
+    width: 100%;
+    max-height: 88vh;
+    overflow-y: auto;
+    animation: modalIn 0.35s cubic-bezier(0.34,1.56,0.64,1) forwards;
+  }
+
+  @keyframes modalIn {
+    from { opacity: 0; transform: scale(0.88) translateY(20px); }
+    to   { opacity: 1; transform: scale(1) translateY(0); }
+  }
+
+  .modal-close {
+    position: absolute;
+    top: 1.25rem; right: 1.25rem;
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.07);
+    border: none;
+    color: var(--muted);
+    font-size: 18px;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.2s;
+  }
+  .modal-close:hover { background: rgba(255,255,255,0.14); color: var(--text); }
+
+  .modal-emoji { font-size: 3rem; margin-bottom: 1rem; display: block; }
+  .modal-title { font-family: var(--display); font-size: 1.8rem; font-weight: 700; margin-bottom: 0.25rem; }
+  .modal-role { font-family: var(--mono); font-size: 11px; color: var(--muted); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 1.5rem; }
+
+  .modal-salary-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+  }
+  .salary-chip {
+    font-family: var(--mono);
+    font-size: 12px;
+    padding: 6px 14px;
+    border-radius: 100px;
+    background: rgba(0,210,255,0.1);
+    border: 1px solid rgba(0,210,255,0.25);
+    color: var(--accent2);
+  }
+
+  .modal-desc {
+    font-size: 15px;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+  }
+
+  .modal-skills-title {
+    font-size: 11px;
+    font-family: var(--mono);
+    color: var(--muted);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+
+  .skills-list {
+    list-style: none;
+    margin-bottom: 1.75rem;
+  }
+  .skills-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+    color: var(--text);
+  }
+  .skills-list li::before {
+    content: '→';
+    font-family: var(--mono);
+    color: var(--accent);
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .modal-day-in-life {
+    background: rgba(124,92,252,0.08);
+    border: 1px solid rgba(124,92,252,0.2);
+    border-radius: 14px;
+    padding: 1.25rem;
+    margin-bottom: 1.5rem;
+  }
+  .modal-day-in-life .dil-title {
+    font-size: 11px;
+    font-family: var(--mono);
+    color: var(--accent);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+  .dil-items { display: flex; flex-direction: column; gap: 6px; }
+  .dil-item { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--muted); }
+  .dil-time { font-family: var(--mono); font-size: 11px; color: var(--accent2); min-width: 52px; }
+
+  .modal-cta {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  /* ── SALARY CHART SECTION ── */
+  .salary-section {
+    padding: 6rem 2rem;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .bar-chart { margin-top: 2.5rem; }
+  .bar-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .bar-label {
+    font-size: 12px;
+    color: var(--muted);
+    min-width: 140px;
+    text-align: right;
+    flex-shrink: 0;
+  }
+  .bar-track {
+    flex: 1;
+    height: 10px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 100px;
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    border-radius: 100px;
+    width: 0;
+    transition: width 1.2s cubic-bezier(0.22,1,0.36,1);
+  }
+  .bar-val {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--accent2);
+    min-width: 60px;
+  }
+
+  /* ── PATH SECTION ── */
+  .path-section {
+    padding: 6rem 2rem;
+    max-width: 700px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .timeline {
+    position: relative;
+    margin-top: 3rem;
+    text-align: left;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 20px;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--accent), transparent);
+  }
+
+  .tl-item {
+    display: flex;
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+    opacity: 0;
+    transform: translateX(-20px);
+    transition: opacity 0.6s, transform 0.6s;
+  }
+  .tl-item.visible { opacity: 1; transform: translateX(0); }
+
+  .tl-dot {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--surface2);
+    border: 1px solid var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 1;
+  }
+
+  .tl-content { padding-top: 6px; }
+  .tl-year { font-family: var(--mono); font-size: 11px; color: var(--accent); letter-spacing: 0.15em; margin-bottom: 4px; }
+  .tl-title { font-family: var(--display); font-size: 1.1rem; font-weight: 600; margin-bottom: 4px; }
+  .tl-desc { font-size: 14px; color: var(--muted); line-height: 1.5; }
+
+  /* ── FOOTER CTA ── */
+  .footer-cta {
+    padding: 6rem 2rem;
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  .footer-cta h2 {
+    font-family: var(--display);
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    margin-bottom: 1rem;
+  }
+
+  .terminal {
+    background: #0d0d14;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.5rem;
+    margin: 2rem 0;
+    text-align: left;
+    font-family: var(--mono);
+    font-size: 13px;
+  }
+  .terminal .prompt { color: var(--accent2); }
+  .terminal .cmd { color: var(--text); }
+  .terminal .out { color: var(--accent4); }
+  .terminal .cursor { animation: blink 1s step-end infinite; }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s, transform 0.7s; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    .careers-grid { grid-template-columns: 1fr; }
+    .quiz-grid { grid-template-columns: 1fr 1fr; }
+    .bar-label { min-width: 100px; font-size: 11px; }
+  }
 </style>
 </head>
 <body>
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+<div class="orb orb3"></div>
 
-<!-- MOBILE TOPBAR -->
-<div id="topbar">
-  <div>
-    <div class="tb-logo">COURSE · 2024</div>
-    <div class="tb-title">Data Networks</div>
+<div class="page">
+
+<!-- ── HERO ── -->
+<section class="hero" style="position:relative;">
+  <div class="hero-eyebrow">Career Fair 2024 · Software Engineering</div>
+  <h1>Build the<br><span class="grad">World</span> you<br>imagine.</h1>
+  <p class="hero-sub">Every app, website, game, and AI you've ever used was built by a software engineer. That could be you — starting right now.</p>
+  <div class="hero-cta">
+    <button class="btn-primary" onclick="document.getElementById('quiz').scrollIntoView({behavior:'smooth'})">Find my path ↓</button>
+    <button class="btn-ghost" onclick="document.getElementById('careers').scrollIntoView({behavior:'smooth'})">Explore all careers</button>
   </div>
-  <div id="hamburger" onclick="toggleSidebar()">
-    <span></span><span></span><span></span>
+  <div class="scroll-hint">
+    <span>scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ── QUIZ ── -->
+<section class="quiz-section reveal" id="quiz">
+  <div class="section-tag">// personality quiz</div>
+  <h2 class="section-title">What kind of builder are you?</h2>
+  <p class="section-sub">Pick what excites you most. We'll match you to a career path.</p>
+
+  <div class="quiz-grid" id="quiz-grid">
+    <div class="quiz-card" onclick="selectQuiz(this,'frontend')" data-match="frontend">
+      <span class="qicon">🎨</span>
+      <div class="qlabel">Making things look beautiful</div>
+    </div>
+    <div class="quiz-card" onclick="selectQuiz(this,'backend')" data-match="backend">
+      <span class="qicon">⚙️</span>
+      <div class="qlabel">Solving complex logic puzzles</div>
+    </div>
+    <div class="quiz-card" onclick="selectQuiz(this,'gamedev')" data-match="gamedev">
+      <span class="qicon">🎮</span>
+      <div class="qlabel">Creating games & interactive worlds</div>
+    </div>
+    <div class="quiz-card" onclick="selectQuiz(this,'ai')" data-match="ai">
+      <span class="qicon">🤖</span>
+      <div class="qlabel">Teaching machines to think</div>
+    </div>
+    <div class="quiz-card" onclick="selectQuiz(this,'security')" data-match="security">
+      <span class="qicon">🔐</span>
+      <div class="qlabel">Outsmarting hackers</div>
+    </div>
+    <div class="quiz-card" onclick="selectQuiz(this,'mobile')" data-match="mobile">
+      <span class="qicon">📱</span>
+      <div class="qlabel">Building apps people carry everywhere</div>
+    </div>
+  </div>
+
+  <div id="quiz-result"></div>
+</section>
+
+<!-- ── CAREERS GRID ── -->
+<section class="careers-section reveal" id="careers">
+  <div style="text-align:center; margin-bottom:3rem;">
+    <div class="section-tag">// all careers</div>
+    <h2 class="section-title">10 paths into tech</h2>
+    <p class="section-sub">Every one of these careers is in high demand. Click any card to go deep.</p>
+  </div>
+
+  <div class="filter-bar">
+    <button class="filter-btn active" onclick="filterCards('all',this)">All</button>
+    <button class="filter-btn" onclick="filterCards('creative',this)">Creative</button>
+    <button class="filter-btn" onclick="filterCards('analytical',this)">Analytical</button>
+    <button class="filter-btn" onclick="filterCards('systems',this)">Systems</button>
+    <button class="filter-btn" onclick="filterCards('hottest',this)">🔥 Hottest</button>
+  </div>
+
+  <div class="careers-grid" id="careers-grid">
+  </div>
+</section>
+
+<!-- ── SALARY CHART ── -->
+<section class="salary-section reveal" id="salaries">
+  <div style="text-align:center; margin-bottom:0;">
+    <div class="section-tag">// compensation</div>
+    <h2 class="section-title">What do they earn?</h2>
+    <p class="section-sub" style="margin-bottom:0;">Average annual salary in the US. These grow significantly with experience.</p>
+  </div>
+  <div class="bar-chart" id="bar-chart"></div>
+</section>
+
+<!-- ── TIMELINE PATH ── -->
+<section class="path-section reveal" id="path">
+  <div class="section-tag">// your journey</div>
+  <h2 class="section-title">High school → dream job</h2>
+  <p class="section-sub">Here's what the path actually looks like.</p>
+
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-dot">📚</div>
+      <div class="tl-content">
+        <div class="tl-year">Right now · High School</div>
+        <div class="tl-title">Start learning to code</div>
+        <div class="tl-desc">Python on freeCodeCamp, Khan Academy, or Scratch. Build something small. Anything. A calculator, a quiz game, a website for your favourite band.</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot">🎓</div>
+      <div class="tl-content">
+        <div class="tl-year">Year 1–4 · University or Bootcamp</div>
+        <div class="tl-title">Get your foundation</div>
+        <div class="tl-desc">CS degree, a bootcamp, or self-teaching online — all three work. The key is building real projects and a portfolio of work you can show people.</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot">🌱</div>
+      <div class="tl-content">
+        <div class="tl-year">Age 20–22 · First Job</div>
+        <div class="tl-title">Junior Developer</div>
+        <div class="tl-desc">Your first real role. $60–95k. You'll feel out of your depth — that's normal. You learn faster on the job than anywhere else.</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot">⚡</div>
+      <div class="tl-content">
+        <div class="tl-year">Age 25–28 · Levelling Up</div>
+        <div class="tl-title">Mid-level / Senior Engineer</div>
+        <div class="tl-desc">Lead features, mentor others, make architectural calls. $120–180k. You can now pick the company, the stack, even the country you work in.</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot">🚀</div>
+      <div class="tl-content">
+        <div class="tl-year">Age 30+ · The Horizon</div>
+        <div class="tl-title">Principal Engineer · Manager · Founder</div>
+        <div class="tl-desc">Lead entire engineering orgs, build your own startup, or become a specialist worth $300k+. The ceiling is genuinely high in this field.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER CTA ── -->
+<section class="footer-cta reveal">
+  <h2>Your first line of code<br>is waiting.</h2>
+  <p style="color:var(--muted);font-size:1.1rem;margin-bottom:1.5rem;line-height:1.6;">Every engineer started exactly where you are right now. The only difference is they started.</p>
+
+  <div class="terminal">
+    <div><span class="prompt">$ </span><span class="cmd">python3 hello.py</span></div>
+    <div style="margin-top:8px;"><span class="out">Hello, World!</span></div>
+    <div style="margin-top:8px;"><span class="out">→ You just ran your first program.</span></div>
+    <div style="margin-top:8px;"><span class="out">→ That's how it always starts.</span></div>
+    <div style="margin-top:12px;"><span class="prompt">$ </span><span class="cursor">_</span></div>
+  </div>
+
+  <div style="display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;margin-top:2rem;">
+    <button class="btn-primary" onclick="document.getElementById('quiz').scrollIntoView({behavior:'smooth'})">Find my career path ↗</button>
+    <button class="btn-ghost" onclick="document.getElementById('careers').scrollIntoView({behavior:'smooth'})">Explore all roles</button>
+  </div>
+</section>
+
+</div><!-- .page -->
+
+<!-- ── MODAL ── -->
+<div class="modal-wrap" id="modal">
+  <div class="modal-backdrop" onclick="closeModal()"></div>
+  <div class="modal-box" id="modal-box">
+    <button class="modal-close" onclick="closeModal()">×</button>
+    <span class="modal-emoji" id="m-emoji"></span>
+    <div class="modal-title" id="m-title"></div>
+    <div class="modal-role" id="m-role"></div>
+    <div class="modal-salary-row" id="m-salary"></div>
+    <p class="modal-desc" id="m-desc"></p>
+    <div class="modal-skills-title">Key skills to learn</div>
+    <ul class="skills-list" id="m-skills"></ul>
+    <div class="modal-day-in-life">
+      <div class="dil-title">// a day in the life</div>
+      <div class="dil-items" id="m-day"></div>
+    </div>
+    <div class="modal-cta">
+      <button class="btn-primary" id="m-learn" style="font-size:13px;padding:10px 22px;">Learn more about this path ↗</button>
+    </div>
   </div>
 </div>
-
-<!-- OVERLAY -->
-<div id="overlay" onclick="closeSidebar()"></div>
-
-<!-- SIDEBAR -->
-<nav id="sidebar">
-  <div class="sidebar-brand">
-    <div class="logo">Course · 2024</div>
-    <h1>Data Networks</h1>
-  </div>
-  <div class="nav-section-label">Lessons</div>
-  <a class="nav-item active" onclick="navTo('hero')">
-    <span class="nav-dot" style="background:#7c6af7"></span> Overview
-  </a>
-  <a class="nav-item" onclick="navTo('l1')">
-    <span class="nav-dot" style="background:#7c6af7"></span> Lesson 1 — Intro
-  </a>
-  <a class="nav-item" onclick="navTo('l2')">
-    <span class="nav-dot" style="background:#e85d8a"></span> Lesson 2 — Models
-  </a>
-  <a class="nav-item" onclick="navTo('l3')">
-    <span class="nav-dot" style="background:#39d9c8"></span> Lesson 3 — Application
-  </a>
-  <a class="nav-item" onclick="navTo('l4')">
-    <span class="nav-dot" style="background:#f5a623"></span> Lesson 4 — Transport
-  </a>
-  <a class="nav-item" onclick="navTo('l5')">
-    <span class="nav-dot" style="background:#5de88a"></span> Lesson 5 — Data Link
-  </a>
-  <a class="nav-item" onclick="navTo('quiz')">
-    <span class="nav-dot" style="background:#e85d8a"></span> 🎯 Quick Quiz
-  </a>
-  <div class="progress-bar">
-    <div class="progress-label">Reading progress</div>
-    <div class="progress-track"><div class="progress-fill" id="progFill"></div></div>
-  </div>
-</nav>
-
-<!-- MAIN -->
-<div id="main">
-
-<!-- HERO -->
-<section id="hero">
-  <div class="hero-tag">📡 Interactive Study Guide</div>
-  <h1 class="hero-title">Learn <span>Data<br>Networks</span></h1>
-  <p class="hero-desc">Master computer networking from the ground up — protocols, layers, and how the internet actually works. Five lessons, zero boring slides.</p>
-  <div class="hero-cards">
-    <div class="lesson-card" onclick="navTo('l1')">
-      <div class="num">LESSON 01</div>
-      <h3>Intro to Networks</h3>
-    </div>
-    <div class="lesson-card" onclick="navTo('l2')">
-      <div class="num">LESSON 02</div>
-      <h3>Models & Standards</h3>
-    </div>
-    <div class="lesson-card" onclick="navTo('l3')">
-      <div class="num">LESSON 03</div>
-      <h3>Application Layer</h3>
-    </div>
-    <div class="lesson-card" onclick="navTo('l4')">
-      <div class="num">LESSON 04</div>
-      <h3>Transport Layer</h3>
-    </div>
-    <div class="lesson-card" onclick="navTo('l5')">
-      <div class="num">LESSON 05</div>
-      <h3>Data Link Layer</h3>
-    </div>
-  </div>
-</section>
-
-<!-- ═══ LESSON 1 ═══ -->
-<section class="lesson-section" id="l1" data-num="01">
-  <div class="lesson-header">
-    <div class="lesson-badge" style="background:linear-gradient(135deg,#7c6af7,#a78fff)">1</div>
-    <div>
-      <h2>Introduction to Computer Networks</h2>
-      <p>What networks are, why they matter, and what makes them tick</p>
-    </div>
-  </div>
-
-  <div class="concept-grid">
-    <div class="concept-card">
-      <span class="icon">🌐</span>
-      <h4>What is a Computer Network?</h4>
-      <p>A connection of <strong>2 or more computing devices</strong> that can exchange data. Networks range from your home Wi-Fi to the global internet.</p>
-      <span class="tag">DEFINITION</span>
-    </div>
-    <div class="concept-card">
-      <span class="icon">📦</span>
-      <h4>Data & Data Transmission</h4>
-      <p><strong>Data</strong> is information stored in digital form — text, music, video, images. <strong>Data transmission</strong> is the movement of that data between devices over a network.</p>
-      <span class="tag">CORE CONCEPT</span>
-    </div>
-    <div class="concept-card">
-      <span class="icon">🏷️</span>
-      <h4>IP vs MAC Addresses</h4>
-      <p><span class="kw">IP Address</span> — unique logical identifier for a device globally (e.g. <code>192.168.50.81</code>). <span class="kw">MAC Address</span> — hardware identifier burned into the NIC, used only within a LAN.</p>
-      <span class="tag">ADDRESSING</span>
-    </div>
-    <div class="concept-card">
-      <span class="icon">⚡</span>
-      <h4>Bandwidth</h4>
-      <p>The maximum amount of data a link can carry per second. Measured in <strong>bps, Kbps, Mbps, Gbps</strong>. Think of it as the width of a pipe — wider = more data flows at once.</p>
-      <span class="tag">PERFORMANCE</span>
-    </div>
-    <div class="concept-card">
-      <span class="icon">📋</span>
-      <h4>Protocols</h4>
-      <p>Rules that govern how data is sent, received, and processed. Protocols ensure devices from different manufacturers can communicate. Examples: <span class="kw">TCP/IP</span>, <span class="kw">HTTP</span>, <span class="kw">FTP</span>.</p>
-      <span class="tag">RULES</span>
-    </div>
-    <div class="concept-card">
-      <span class="icon">🎯</span>
-      <h4>Topology</h4>
-      <p>The <strong>physical or logical layout</strong> of devices on a network — how devices are connected and how data flows between them.</p>
-      <span class="tag">LAYOUT</span>
-    </div>
-  </div>
-
-  <div class="highlight-block">
-    <h4>🔧 Why Do We Network?</h4>
-    <ul>
-      <li><strong>Resource Sharing</strong> — Share printers, storage, software across many devices</li>
-      <li><strong>Communication</strong> — Email, video calls, instant messaging</li>
-      <li><strong>Data Exchange</strong> — Transfer files quickly between devices</li>
-      <li><strong>Centralised Management</strong> — Manage all users and devices from one server</li>
-    </ul>
-  </div>
-
-  <p class="sh3">Network Devices</p>
-
-  <div class="concept-grid">
-    <div class="concept-card">
-      <span class="icon">🖥️</span>
-      <h4>Edge Devices (End Devices)</h4>
-      <p>Devices used by end users — computers, smartphones, tablets, servers. They <strong>initiate</strong> data communication. Also called <em>hosts</em>.</p>
-    </div>
-    <div class="concept-card">
-      <span class="icon">🔀</span>
-      <h4>Router</h4>
-      <p>Connects <strong>multiple networks</strong>. Reads IP addresses, picks the best path for packets, and forwards them. Acts as the <em>gateway</em> between LAN and WAN.</p>
-    </div>
-    <div class="concept-card">
-      <span class="icon">🔌</span>
-      <h4>Switch</h4>
-      <p>Connects devices <strong>within the same network</strong>. Forwards frames using MAC addresses (Layer 2). Smarter than a hub — sends data only to the target device.</p>
-    </div>
-    <div class="concept-card">
-      <span class="icon">📡</span>
-      <h4>Wireless Access Point</h4>
-      <p>Connects <strong>wireless devices</strong> to a wired LAN. Bridges Wi-Fi and Ethernet. Has a limited signal range.</p>
-    </div>
-    <div class="concept-card">
-      <span class="icon">📢</span>
-      <h4>Hub</h4>
-      <p>Connects multiple wired devices but <strong>broadcasts to all</strong> — no filtering. Dumb device. Rarely used today; replaced by switches.</p>
-    </div>
-    <div class="concept-card">
-      <span class="icon">🔁</span>
-      <h4>Repeater</h4>
-      <p><strong>Regenerates weak signals</strong> so data can travel further over the same network without degradation.</p>
-    </div>
-  </div>
-</section>
-
-<!-- ═══ LESSON 2 ═══ -->
-<section class="lesson-section" id="l2" data-num="02">
-  <div class="lesson-header">
-    <div class="lesson-badge" style="background:linear-gradient(135deg,#e85d8a,#ff9a9a)">2</div>
-    <div>
-      <h2>Network Models & Standards</h2>
-      <p>Types of networks, the OSI model, TCP/IP, protocols and port numbers</p>
-    </div>
-  </div>
-
-  <p class="sh3" style="margin-top:0">Types of Networks</p>
-
-  <div class="concept-grid">
-    <div class="concept-card">
-      <span class="icon">🦷</span>
-      <h4>PAN — Personal Area Network</h4>
-      <p>Tiny network for personal use. Coverage: a few metres. Examples: <strong>Bluetooth</strong> earbuds, phone hotspot, infrared.</p>
-    </div>
-    <div class="concept-card">
-      <span class="icon">🏢</span>
-      <h4>LAN — Local Area Network</h4>
-      <p>Covers a <strong>building or campus</strong>. Uses Ethernet or Wi-Fi. Fast and privately managed.</p>
-    </div>
-    <div class="concept-card">
-      <span class="icon">🏙️</span>
-      <h4>MAN — Metropolitan Area Network</h4>
-      <p>Covers a <strong>city</strong>. Connects multiple LANs — e.g. all bank branches in Windhoek.</p>
-    </div>
-    <div class="concept-card">
-      <span class="icon">🌍</span>
-      <h4>WAN — Wide Area Network</h4>
-      <p>Spans <strong>countries or continents</strong>. The internet is the world's largest WAN. Uses fibre optic links via ISPs.</p>
-    </div>
-    <div class="concept-card">
-      <span class="icon">💾</span>
-      <h4>SAN — Storage Area Network</h4>
-      <p>Dedicated high-speed network connecting <strong>servers to storage devices</strong>. Uses Fibre Channel. Storage appears directly attached.</p>
-    </div>
-    <div class="concept-card">
-      <span class="icon">🔒</span>
-      <h4>VPN — Virtual Private Network</h4>
-      <p>Creates a <strong>secure encrypted tunnel</strong> over the public internet. Allows remote access to a private network. Hides your IP and encrypts traffic.</p>
-    </div>
-  </div>
-
-  <div class="section-divider"></div>
-
-  <p class="sh3">The OSI Reference Model</p>
-  <p style="color:var(--muted);margin-bottom:28px;max-width:640px">The OSI model divides network communication into <strong style="color:var(--text)">7 layers</strong>. Each layer has a specific job and communicates with the layers above and below it. Developed by ISO.</p>
-
-  <div class="diagram-box">
-    <h4>OSI Model — Tap a layer to learn more</h4>
-    <div class="osi-layers" id="osiLayers">
-      <div class="osi-layer" onclick="showOSI(7)">
-        <div class="num-col" style="background:#7c6af7">7</div>
-        <div class="label-col">
-          <span class="layer-name">Application</span>
-          <span class="layer-example">HTTP, FTP, DNS, SMTP</span>
-        </div>
-      </div>
-      <div class="osi-layer" onclick="showOSI(6)">
-        <div class="num-col" style="background:#9b6af7">6</div>
-        <div class="label-col">
-          <span class="layer-name">Presentation</span>
-          <span class="layer-example">JPEG, SSL/TLS, ASCII</span>
-        </div>
-      </div>
-      <div class="osi-layer" onclick="showOSI(5)">
-        <div class="num-col" style="background:#c06af7">5</div>
-        <div class="label-col">
-          <span class="layer-name">Session</span>
-          <span class="layer-example">RPC, Session mgmt</span>
-        </div>
-      </div>
-      <div class="osi-layer" onclick="showOSI(4)">
-        <div class="num-col" style="background:#e85d8a">4</div>
-        <div class="label-col">
-          <span class="layer-name">Transport</span>
-          <span class="layer-example">TCP, UDP</span>
-        </div>
-      </div>
-      <div class="osi-layer" onclick="showOSI(3)">
-        <div class="num-col" style="background:#e87a3a">3</div>
-        <div class="label-col">
-          <span class="layer-name">Network</span>
-          <span class="layer-example">IP, Routers, OSPF</span>
-        </div>
-      </div>
-      <div class="osi-layer" onclick="showOSI(2)">
-        <div class="num-col" style="background:#c8a630">2</div>
-        <div class="label-col">
-          <span class="layer-name">Data Link</span>
-          <span class="layer-example">Ethernet, MAC</span>
-        </div>
-      </div>
-      <div class="osi-layer" onclick="showOSI(1)">
-        <div class="num-col" style="background:#39d9c8">1</div>
-        <div class="label-col">
-          <span class="layer-name">Physical</span>
-          <span class="layer-example">Cables, Wi-Fi, Bits</span>
-        </div>
-      </div>
-    </div>
-    <div id="osiInfo" style="margin-top:16px;padding:18px;background:rgba(124,106,247,0.08);border:1px solid rgba(124,106,247,0.2);border-radius:10px;display:none">
-      <strong id="osiTitle" style="font-family:'Syne',sans-serif;color:var(--white);font-size:15px;display:block;margin-bottom:8px"></strong>
-      <p id="osiDesc" style="color:var(--muted);font-size:14px;line-height:1.6"></p>
-    </div>
-  </div>
-
-  <div class="highlight-block">
-    <h4>💡 Memory Tip — OSI Layers (Top to Bottom)</h4>
-    <p><strong>"All People Seem To Need Data Processing"</strong></p>
-    <p style="margin-top:8px">Application → Presentation → Session → Transport → Network → Data Link → Physical</p>
-  </div>
-
-  <div class="section-divider"></div>
-
-  <p class="sh3">TCP/IP vs OSI Model</p>
-
-  <div class="table-wrap">
-    <table class="data-table">
-      <thead>
-        <tr><th>TCP/IP Layer</th><th>OSI Equivalent</th><th>Protocols</th></tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><strong>Application (4)</strong></td>
-          <td>Layers 5, 6, 7</td>
-          <td><span class="pill" style="background:rgba(124,106,247,0.15);color:var(--accent)">HTTP FTP DNS SMTP</span></td>
-        </tr>
-        <tr>
-          <td><strong>Transport (3)</strong></td>
-          <td>Layer 4</td>
-          <td><span class="pill" style="background:rgba(232,93,138,0.15);color:var(--accent2)">TCP UDP</span></td>
-        </tr>
-        <tr>
-          <td><strong>Internet (2)</strong></td>
-          <td>Layer 3</td>
-          <td><span class="pill" style="background:rgba(57,217,200,0.15);color:var(--accent3)">IP OSPF BGP</span></td>
-        </tr>
-        <tr>
-          <td><strong>Network Access (1)</strong></td>
-          <td>Layers 1, 2</td>
-          <td><span class="pill" style="background:rgba(245,166,35,0.15);color:var(--accent4)">Ethernet Wi-Fi</span></td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-
-  <div class="section-divider"></div>
-
-  <p class="sh3">Port Numbers</p>
-  <p style="color:var(--muted);margin-bottom:20px">A <strong style="color:var(--text)">port</strong> is a logical endpoint identifying a specific application. A <strong style="color:var(--text)">socket</strong> = IP address + port number.</p>
-
-  <div class="table-wrap">
-    <table class="data-table">
-      <thead><tr><th>Protocol</th><th>Port</th><th>Purpose</th></tr></thead>
-      <tbody>
-        <tr><td>HTTP</td><td><strong>80</strong></td><td>Web browsing (unencrypted)</td></tr>
-        <tr><td>HTTPS</td><td><strong>443</strong></td><td>Secure web browsing (SSL/TLS)</td></tr>
-        <tr><td>FTP</td><td><strong>21</strong></td><td>File transfer</td></tr>
-        <tr><td>SFTP/SSH</td><td><strong>22</strong></td><td>Secure file transfer / shell</td></tr>
-        <tr><td>SMTP</td><td><strong>25</strong></td><td>Sending email</td></tr>
-        <tr><td>DNS</td><td><strong>53</strong></td><td>Domain name resolution</td></tr>
-        <tr><td>POP3</td><td><strong>110</strong></td><td>Retrieve email (download)</td></tr>
-        <tr><td>IMAP</td><td><strong>143</strong></td><td>Retrieve email (sync)</td></tr>
-      </tbody>
-    </table>
-  </div>
-</section>
-
-<!-- ═══ LESSON 3 ═══ -->
-<section class="lesson-section" id="l3" data-num="03">
-  <div class="lesson-header">
-    <div class="lesson-badge" style="background:linear-gradient(135deg,#39d9c8,#3dcfb0)">3</div>
-    <div>
-      <h2>Application Layer</h2>
-      <p>HTTP, email (SMTP/POP3/IMAP), DNS, and FTP — how apps talk over the internet</p>
-    </div>
-  </div>
-
-  <div class="highlight-block">
-    <h4>What is the Application Layer?</h4>
-    <p>Layer 7 of the OSI model. Provides network services <strong>directly to user applications</strong>. Defines how processes on different hosts pass messages to each other. Uses a <span class="kw">socket</span> (IP + port) to send and receive data.</p>
-  </div>
-
-  <div class="section-divider"></div>
-
-  <p class="sh3">🌐 HTTP — HyperText Transfer Protocol</p>
-
-  <div class="concept-grid">
-    <div class="concept-card">
-      <span class="icon">📬</span>
-      <h4>How HTTP Works</h4>
-      <p>Client-server model. The <strong>browser (client)</strong> sends requests; the <strong>web server</strong> responds with content. Uses <span class="kw">Port 80</span> (or 443 for HTTPS). Runs over <strong>TCP</strong> for reliable delivery.</p>
-    </div>
-    <div class="concept-card">
-      <span class="icon">🔄</span>
-      <h4>Persistent vs Non-Persistent</h4>
-      <p><strong>Non-persistent (HTTP 1.0):</strong> One object per TCP connection — slow. <strong>Persistent (HTTP 1.1):</strong> Multiple objects over one connection — much faster and modern.</p>
-    </div>
-    <div class="concept-card">
-      <span class="icon">📝</span>
-      <h4>HTTP Request Methods</h4>
-      <p><span class="kw">GET</span> — retrieve a resource. <span class="kw">POST</span> — submit data. <span class="kw">PUT</span> — update/create resource. <span class="kw">DELETE</span> — remove resource. <span class="kw">HEAD</span> — get headers only.</p>
-    </div>
-  </div>
-
-  <div class="table-wrap">
-    <table class="data-table">
-      <thead><tr><th>Status Code</th><th>Meaning</th><th>Example</th></tr></thead>
-      <tbody>
-        <tr><td><strong style="color:var(--accent3)">200 OK</strong></td><td>Request succeeded</td><td>Page loads successfully</td></tr>
-        <tr><td><strong style="color:var(--accent4)">301 Moved Permanently</strong></td><td>Resource moved to new URL</td><td>Old page redirects</td></tr>
-        <tr><td><strong style="color:var(--accent2)">404 Not Found</strong></td><td>Resource not found</td><td>Wrong URL, page deleted</td></tr>
-        <tr><td><strong style="color:var(--accent2)">505 Version Not Supported</strong></td><td>Can't handle HTTP version</td><td>Old server, modern browser</td></tr>
-      </tbody>
-    </table>
-  </div>
-
-  <div class="section-divider"></div>
-
-  <p class="sh3">📧 Email — SMTP, POP3 & IMAP</p>
-
-  <div class="concept-grid">
-    <div class="concept-card">
-      <span class="icon">📤</span>
-      <h4>SMTP — Simple Mail Transfer Protocol</h4>
-      <p><strong>Sends</strong> email from client to server and between mail servers. Uses <span class="kw">Port 25</span>. TCP-based. Three phases: <em>Handshake → Transfer → Closure</em>.</p>
-    </div>
-    <div class="concept-card">
-      <span class="icon">📥</span>
-      <h4>POP3 — Post Office Protocol</h4>
-      <p><strong>Downloads</strong> email to one device, then deletes from server. Uses <span class="kw">Port 110</span>. Emails only on one device — not synced.</p>
-    </div>
-    <div class="concept-card">
-      <span class="icon">🔃</span>
-      <h4>IMAP — Internet Mail Access Protocol</h4>
-      <p><strong>Syncs</strong> email across all devices — mail stays on the server. Uses <span class="kw">Port 143</span>. Read on phone → shows as read on laptop too.</p>
-    </div>
-  </div>
-
-  <div class="diagram-box">
-    <h4>How Anna sends an email to Ben</h4>
-    <div class="steps">
-      <div class="step">
-        <div class="step-num" style="background:rgba(57,217,200,0.2);color:var(--accent3)">1</div>
-        <div class="step-body">
-          <h5>Anna composes the message</h5>
-          <p>She uses her user agent (e.g. Outlook) to write an email to ben@nust.na</p>
-        </div>
-      </div>
-      <div class="step">
-        <div class="step-num" style="background:rgba(57,217,200,0.2);color:var(--accent3)">2</div>
-        <div class="step-body">
-          <h5>Sent to Anna's mail server</h5>
-          <p>Her user agent pushes the message to her mail server's outgoing queue via SMTP.</p>
-        </div>
-      </div>
-      <div class="step">
-        <div class="step-num" style="background:rgba(57,217,200,0.2);color:var(--accent3)">3</div>
-        <div class="step-body">
-          <h5>Server-to-server transfer</h5>
-          <p>Anna's mail server opens a TCP connection to Ben's mail server and transfers the message via SMTP.</p>
-        </div>
-      </div>
-      <div class="step">
-        <div class="step-num" style="background:rgba(57,217,200,0.2);color:var(--accent3)">4</div>
-        <div class="step-body">
-          <h5>Stored in Ben's mailbox</h5>
-          <p>Ben's server places the message in his mailbox on the server.</p>
-        </div>
-      </div>
-      <div class="step">
-        <div class="step-num" style="background:rgba(57,217,200,0.2);color:var(--accent3)">5</div>
-        <div class="step-body">
-          <h5>Ben retrieves the email</h5>
-          <p>Ben's user agent retrieves the message using POP3 or IMAP.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="section-divider"></div>
-
-  <p class="sh3">🔍 DNS — Domain Name System</p>
-
-  <div class="highlight-block">
-    <h4>What DNS Does</h4>
-    <p>Translates human-readable hostnames like <span class="kw">www.nust.na</span> into IP addresses like <span class="kw">196.216.167.98</span>. Uses <strong>Port 53</strong>. This process is called <em>name resolution</em>.</p>
-  </div>
-
-  <div class="concept-grid">
-    <div class="concept-card">
-      <span class="icon">👑</span>
-      <h4>Root Servers</h4>
-      <p>The <strong>top level</strong> of the DNS hierarchy. They don't know the final IP — they direct queries to the correct TLD server. Managed by IANA.</p>
-    </div>
-    <div class="concept-card">
-      <span class="icon">🏷️</span>
-      <h4>TLD Servers</h4>
-      <p>Responsible for domain extensions: <strong>.com, .org, .na</strong>. They direct queries to the domain's authoritative server.</p>
-    </div>
-    <div class="concept-card">
-      <span class="icon">📖</span>
-      <h4>Authoritative Servers</h4>
-      <p>Store the <strong>actual DNS records</strong> for a domain. They return the final IP address. Every organisation designates authoritative servers for their domains.</p>
-    </div>
-  </div>
-
-  <div class="highlight-block">
-    <h4>Recursive vs Iterative DNS Queries</h4>
-    <ul>
-      <li><strong>Recursive:</strong> The DNS server does all the work — contacts other servers on your behalf and returns the final answer. This is the default.</li>
-      <li><strong>Iterative:</strong> The client itself makes repeated queries, getting referrals at each step until the IP is found.</li>
-    </ul>
-  </div>
-
-  <div class="section-divider"></div>
-  <p class="sh3">📁 FTP — File Transfer Protocol</p>
-  <div class="concept-card" style="opacity:1;transform:none">
-    <span class="icon">📂</span>
-    <h4>How FTP Works</h4>
-    <p>Client-server protocol for transferring files over a network. Default <span class="kw">Port 21</span>. Transfers data in <strong>plain text</strong> — not secure. Use <span class="kw">SFTP (Port 22)</span> for encrypted transfers over SSH.</p>
-  </div>
-</section>
-
-<!-- ═══ LESSON 4 ═══ -->
-<section class="lesson-section" id="l4" data-num="04">
-  <div class="lesson-header">
-    <div class="lesson-badge" style="background:linear-gradient(135deg,#f5a623,#f7c96a)">4</div>
-    <div>
-      <h2>Transport Layer</h2>
-      <p>TCP, UDP, handshakes, segmentation, flow control, and congestion control</p>
-    </div>
-  </div>
-
-  <div class="highlight-block">
-    <h4>What is the Transport Layer?</h4>
-    <p>Layer 4 of the OSI model. Enables <strong>end-to-end communication between applications</strong> on different hosts. Uses <strong>port numbers</strong> to identify which application gets the data. Two main protocols: <span class="kw">TCP</span> and <span class="kw">UDP</span>.</p>
-  </div>
-
-  <div class="section-divider"></div>
-
-  <p class="sh3">TCP vs UDP</p>
-
-  <div class="compare">
-    <div class="compare-col">
-      <div class="compare-head" style="background:linear-gradient(135deg,rgba(124,106,247,0.2),rgba(124,106,247,0.05))">🛡️ TCP</div>
-      <div class="compare-body">
-        <div class="compare-row"><div class="dot" style="background:var(--accent)"></div><p><strong>Connection-oriented</strong> — establishes connection first</p></div>
-        <div class="compare-row"><div class="dot" style="background:var(--accent)"></div><p><strong>Reliable</strong> — guarantees delivery, in order</p></div>
-        <div class="compare-row"><div class="dot" style="background:var(--accent)"></div><p>Uses <strong>ACK</strong> and retransmission</p></div>
-        <div class="compare-row"><div class="dot" style="background:var(--accent)"></div><p>Flow & congestion control</p></div>
-        <div class="compare-row"><div class="dot" style="background:var(--accent)"></div><p>Higher overhead</p></div>
-        <div class="compare-row"><div class="dot" style="background:var(--accent)"></div><p>Web, email, file transfer</p></div>
-      </div>
-    </div>
-    <div class="compare-col">
-      <div class="compare-head" style="background:linear-gradient(135deg,rgba(232,93,138,0.2),rgba(232,93,138,0.05))">⚡ UDP</div>
-      <div class="compare-body">
-        <div class="compare-row"><div class="dot" style="background:var(--accent2)"></div><p><strong>Connectionless</strong> — sends without connecting</p></div>
-        <div class="compare-row"><div class="dot" style="background:var(--accent2)"></div><p><strong>Unreliable</strong> — no guarantee of delivery</p></div>
-        <div class="compare-row"><div class="dot" style="background:var(--accent2)"></div><p>No ACK or retransmission</p></div>
-        <div class="compare-row"><div class="dot" style="background:var(--accent2)"></div><p>No flow or congestion control</p></div>
-        <div class="compare-row"><div class="dot" style="background:var(--accent2)"></div><p><strong>Low latency</strong> — very fast</p></div>
-        <div class="compare-row"><div class="dot" style="background:var(--accent2)"></div><p>Streaming, gaming, DNS, VoIP</p></div>
-      </div>
-    </div>
-  </div>
-
-  <div class="section-divider"></div>
-  <p class="sh3">TCP 3-Way Handshake — Connection Setup</p>
-
-  <div class="diagram-box">
-    <h4>How TCP establishes a connection</h4>
-    <div class="steps">
-      <div class="step">
-        <div class="step-num" style="background:rgba(245,166,35,0.2);color:var(--accent4)">1</div>
-        <div class="step-body">
-          <h5>SYN — Client → Server</h5>
-          <p>"I want to start a connection." The client sends a SYN (synchronise) packet to the server.</p>
-        </div>
-      </div>
-      <div class="step">
-        <div class="step-num" style="background:rgba(245,166,35,0.2);color:var(--accent4)">2</div>
-        <div class="step-body">
-          <h5>SYN-ACK — Server → Client</h5>
-          <p>"I received your request and I'm ready." The server replies with SYN-ACK (synchronise-acknowledge).</p>
-        </div>
-      </div>
-      <div class="step">
-        <div class="step-num" style="background:rgba(245,166,35,0.2);color:var(--accent4)">3</div>
-        <div class="step-body">
-          <h5>ACK — Client → Server</h5>
-          <p>"Got it. Let's go." The client sends ACK and the connection is established. Data transfer begins.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <p class="sh3">TCP 4-Way Handshake — Connection Teardown</p>
-
-  <div class="concept-grid">
-    <div class="concept-card">
-      <span class="icon">1️⃣</span>
-      <h4>FIN (Client → Server)</h4>
-      <p>"I'm done sending data." Client sends a FIN packet to request connection closure.</p>
-    </div>
-    <div class="concept-card">
-      <span class="icon">2️⃣</span>
-      <h4>ACK (Server → Client)</h4>
-      <p>"Got your FIN." Server acknowledges — but may still have data to send.</p>
-    </div>
-    <div class="concept-card">
-      <span class="icon">3️⃣</span>
-      <h4>FIN (Server → Client)</h4>
-      <p>"I'm done too." Server sends its own FIN when it's finished sending.</p>
-    </div>
-    <div class="concept-card">
-      <span class="icon">4️⃣</span>
-      <h4>ACK (Client → Server)</h4>
-      <p>"Connection closed." Client confirms and the TCP connection is fully terminated.</p>
-    </div>
-  </div>
-
-  <div class="section-divider"></div>
-  <p class="sh3">Key TCP Functions</p>
-
-  <div class="concept-grid">
-    <div class="concept-card">
-      <span class="icon">✂️</span>
-      <h4>Segmentation</h4>
-      <p>Large data is broken into smaller <strong>segments</strong>. Each gets a <strong>sequence number</strong> so the receiver can reassemble them in the correct order.</p>
-    </div>
-    <div class="concept-card">
-      <span class="icon">🔍</span>
-      <h4>Error Detection</h4>
-      <p>Uses <strong>checksums</strong> to detect corrupted data. Lost or corrupted segments are <strong>retransmitted</strong>. ACKs confirm successful receipt.</p>
-    </div>
-    <div class="concept-card">
-      <span class="icon">💧</span>
-      <h4>Flow Control</h4>
-      <p>Uses a <strong>sliding window</strong> — receiver tells sender how much buffer space it has. Sender only sends that much. Prevents receiver overload.</p>
-    </div>
-    <div class="concept-card">
-      <span class="icon">🚦</span>
-      <h4>Congestion Control</h4>
-      <p>TCP maintains a <strong>congestion window (cwnd)</strong>. If packets drop, it assumes the network is congested and slows down. Protects the network from overload.</p>
-    </div>
-  </div>
-</section>
-
-<!-- ═══ LESSON 5 ═══ -->
-<section class="lesson-section" id="l5" data-num="05">
-  <div class="lesson-header">
-    <div class="lesson-badge" style="background:linear-gradient(135deg,#5de88a,#3dcfb0)">5</div>
-    <div>
-      <h2>Data Link Layer</h2>
-      <p>Frames, MAC addressing, ARP, multiple access protocols, and Ethernet</p>
-    </div>
-  </div>
-
-  <div class="highlight-block">
-    <h4>What is the Data Link Layer?</h4>
-    <p>Layer 2 of the OSI model. Responsible for <strong>data transfer between two directly connected (adjacent) devices</strong> over a physical medium. Uses <strong>frames</strong> as its data unit and <strong>MAC addresses</strong> for identification.</p>
-  </div>
-
-  <div class="concept-grid">
-    <div class="concept-card">
-      <span class="icon">🖼️</span>
-      <h4>Framing</h4>
-      <p>Breaks the raw bitstream from the physical layer into manageable units called <strong>frames</strong>. Adds header and trailer for delivery and error checking.</p>
-    </div>
-    <div class="concept-card">
-      <span class="icon">🏷️</span>
-      <h4>MAC Addressing</h4>
-      <p>Uses <strong>48-bit MAC addresses</strong> to deliver frames to the right device on a LAN. Format: <code>1A-2F-BB-76-09-AD</code>. First 3 bytes = manufacturer (OUI). Last 3 = device ID.</p>
-    </div>
-    <div class="concept-card">
-      <span class="icon">🛡️</span>
-      <h4>Error Detection</h4>
-      <p>Detects transmission errors in frames. Can request <strong>retransmission</strong> of corrupted frames using ACKs and timeouts.</p>
-    </div>
-    <div class="concept-card">
-      <span class="icon">💧</span>
-      <h4>Flow Control</h4>
-      <p>Manages the rate of data transmission between <strong>adjacent devices</strong> to prevent congestion on the local link.</p>
-    </div>
-  </div>
-
-  <div class="section-divider"></div>
-
-  <p class="sh3">Two Sub-layers</p>
-  <div class="compare">
-    <div class="compare-col">
-      <div class="compare-head" style="background:linear-gradient(135deg,rgba(93,232,138,0.2),rgba(93,232,138,0.05))">LLC — Logical Link Control</div>
-      <div class="compare-body">
-        <div class="compare-row"><div class="dot" style="background:var(--l5)"></div><p>Communicates between Layer 2 ↔ Layer 3</p></div>
-        <div class="compare-row"><div class="dot" style="background:var(--l5)"></div><p>Flow control — "Am I sending too fast?"</p></div>
-        <div class="compare-row"><div class="dot" style="background:var(--l5)"></div><p>Error control — "Is the data correct?"</p></div>
-        <div class="compare-row"><div class="dot" style="background:var(--l5)"></div><p>Frame synchronisation</p></div>
-      </div>
-    </div>
-    <div class="compare-col">
-      <div class="compare-head" style="background:linear-gradient(135deg,rgba(57,217,200,0.2),rgba(57,217,200,0.05))">MAC — Media Access Control</div>
-      <div class="compare-body">
-        <div class="compare-row"><div class="dot" style="background:var(--accent3)"></div><p>Controls access to the shared medium</p></div>
-        <div class="compare-row"><div class="dot" style="background:var(--accent3)"></div><p>Uses MAC addresses for identification</p></div>
-        <div class="compare-row"><div class="dot" style="background:var(--accent3)"></div><p>Moves frames between devices</p></div>
-        <div class="compare-row"><div class="dot" style="background:var(--accent3)"></div><p>Coordinates multiple access protocols</p></div>
-      </div>
-    </div>
-  </div>
-
-  <div class="section-divider"></div>
-
-  <p class="sh3">Multiple Access Protocols</p>
-  <p style="color:var(--muted);margin-bottom:24px">When multiple devices share one channel, rules are needed to decide who transmits when.</p>
-
-  <div class="concept-grid">
-    <div class="concept-card">
-      <span class="icon">🎲</span>
-      <h4>Random Access (CSMA/CD)</h4>
-      <p><strong>Carrier Sense Multiple Access / Collision Detection.</strong> Devices listen before transmitting. If a collision occurs, they stop and retry after a random backoff time. Used in <strong>Ethernet</strong>.</p>
-      <span class="tag">CSMA/CD</span>
-    </div>
-    <div class="concept-card">
-      <span class="icon">👑</span>
-      <h4>Polling Protocol</h4>
-      <p>A <strong>master node</strong> polls each slave node in round-robin, inviting them to transmit in turns. Eliminates collisions. More efficient than random access.</p>
-      <span class="tag">TAKING TURNS</span>
-    </div>
-    <div class="concept-card">
-      <span class="icon">🎫</span>
-      <h4>Token Passing</h4>
-      <p>A special <strong>token frame</strong> circulates the network. Only the node holding the token may transmit. Decentralised and collision-free. Highly efficient.</p>
-      <span class="tag">TAKING TURNS</span>
-    </div>
-  </div>
-
-  <div class="section-divider"></div>
-
-  <p class="sh3">ARP — Address Resolution Protocol</p>
-
-  <div class="highlight-block">
-    <h4>Why ARP Exists</h4>
-    <p>On a LAN, devices communicate using <strong>MAC addresses</strong> — not IP addresses. But we usually only know the IP. ARP <strong>maps an IP address to its MAC address</strong> so frames can be delivered correctly.</p>
-  </div>
-
-  <div class="steps">
-    <div class="step">
-      <div class="step-num" style="background:rgba(93,232,138,0.2);color:var(--l5)">1</div>
-      <div class="step-body">
-        <h5>Check the ARP Table</h5>
-        <p>Device A checks its local ARP table for the target IP. If found → use that MAC directly.</p>
-      </div>
-    </div>
-    <div class="step">
-      <div class="step-num" style="background:rgba(93,232,138,0.2);color:var(--l5)">2</div>
-      <div class="step-body">
-        <h5>Broadcast ARP Request</h5>
-        <p>If not found, A broadcasts an ARP query to ALL devices: <em>"Who has IP x.x.x.x? Tell me your MAC."</em> Destination MAC = <code>FF-FF-FF-FF-FF-FF</code>.</p>
-      </div>
-    </div>
-    <div class="step">
-      <div class="step-num" style="background:rgba(93,232,138,0.2);color:var(--l5)">3</div>
-      <div class="step-body">
-        <h5>Unicast Reply</h5>
-        <p>The device with that IP responds directly to A with its MAC address.</p>
-      </div>
-    </div>
-    <div class="step">
-      <div class="step-num" style="background:rgba(93,232,138,0.2);color:var(--l5)">4</div>
-      <div class="step-body">
-        <h5>Cache and Communicate</h5>
-        <p>A caches the IP-MAC pair in its ARP table (TTL ~10–20 min) and sends the frame using the MAC address.</p>
-      </div>
-    </div>
-  </div>
-
-  <div class="concept-grid" style="margin-top:28px">
-    <div class="concept-card">
-      <span class="icon">📌</span>
-      <h4>Static ARP Entries</h4>
-      <p>Manually added by an administrator. <strong>Permanent</strong>. Best for devices communicated with regularly — like a local router or file server.</p>
-    </div>
-    <div class="concept-card">
-      <span class="icon">🤖</span>
-      <h4>Dynamic ARP Entries</h4>
-      <p>Added <strong>automatically</strong> through completed ARP resolutions. Expire after a timeout. The most common type — no admin needed.</p>
-    </div>
-  </div>
-
-  <div class="section-divider"></div>
-
-  <p class="sh3">Ethernet Frame Structure</p>
-
-  <div class="diagram-box">
-    <h4>Anatomy of an Ethernet Frame</h4>
-    <div class="eth-frame">
-      <div class="eth-cell" style="flex:1;background:rgba(124,106,247,0.15);border:1px solid rgba(124,106,247,0.3)">
-        <div class="ec-bytes">8 bytes</div>
-        <div class="ec-name">Preamble</div>
-        <div class="ec-desc">Clock sync</div>
-      </div>
-      <div class="eth-cell" style="flex:2;background:rgba(232,93,138,0.15);border:1px solid rgba(232,93,138,0.3)">
-        <div class="ec-bytes">6 bytes</div>
-        <div class="ec-name">Dest MAC</div>
-        <div class="ec-desc">Target device</div>
-      </div>
-      <div class="eth-cell" style="flex:2;background:rgba(232,93,138,0.1);border:1px solid rgba(232,93,138,0.2)">
-        <div class="ec-bytes">6 bytes</div>
-        <div class="ec-name">Src MAC</div>
-        <div class="ec-desc">Sender device</div>
-      </div>
-      <div class="eth-cell" style="flex:1;background:rgba(57,217,200,0.15);border:1px solid rgba(57,217,200,0.3)">
-        <div class="ec-bytes">2 bytes</div>
-        <div class="ec-name">Type</div>
-        <div class="ec-desc">e.g. IP</div>
-      </div>
-      <div class="eth-cell" style="flex:4;background:rgba(245,166,35,0.1);border:1px solid rgba(245,166,35,0.25)">
-        <div class="ec-bytes">46–1500 bytes</div>
-        <div class="ec-name">Data (Payload)</div>
-        <div class="ec-desc">IP datagram (MTU = 1500 bytes)</div>
-      </div>
-      <div class="eth-cell" style="flex:1;background:rgba(93,232,138,0.15);border:1px solid rgba(93,232,138,0.3)">
-        <div class="ec-bytes">4 bytes</div>
-        <div class="ec-name">CRC</div>
-        <div class="ec-desc">Error check</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ═══ QUIZ ═══ -->
-<section class="lesson-section" id="quiz" data-num="?">
-  <div class="lesson-header">
-    <div class="lesson-badge" style="background:linear-gradient(135deg,#e85d8a,#7c6af7)">🎯</div>
-    <div>
-      <h2>Quick Knowledge Check</h2>
-      <p>Test yourself on all 5 lessons — 10 questions</p>
-    </div>
-  </div>
-
-  <div class="quiz-section">
-    <h3>Rapid Fire Quiz</h3>
-    <div class="quiz-subtitle">10 QUESTIONS · ALL LESSONS COVERED</div>
-
-    <div class="quiz-q active" data-q="1">
-      <p>Which device connects multiple networks and forwards packets using IP addresses?</p>
-      <div class="quiz-options">
-        <button class="quiz-opt" onclick="answer(this,false)"><span class="opt-letter">A</span> Switch</button>
-        <button class="quiz-opt" onclick="answer(this,true)"><span class="opt-letter">B</span> Router</button>
-        <button class="quiz-opt" onclick="answer(this,false)"><span class="opt-letter">C</span> Hub</button>
-        <button class="quiz-opt" onclick="answer(this,false)"><span class="opt-letter">D</span> Repeater</button>
-      </div>
-      <div class="quiz-feedback" id="fb1"></div>
-    </div>
-
-    <div class="quiz-q" data-q="2">
-      <p>TCP establishes a connection using a ___?</p>
-      <div class="quiz-options">
-        <button class="quiz-opt" onclick="answer(this,false)"><span class="opt-letter">A</span> 2-way handshake</button>
-        <button class="quiz-opt" onclick="answer(this,true)"><span class="opt-letter">B</span> 3-way handshake</button>
-        <button class="quiz-opt" onclick="answer(this,false)"><span class="opt-letter">C</span> 4-way handshake</button>
-        <button class="quiz-opt" onclick="answer(this,false)"><span class="opt-letter">D</span> Token passing</button>
-      </div>
-      <div class="quiz-feedback" id="fb2"></div>
-    </div>
-
-    <div class="quiz-q" data-q="3">
-      <p>What does ARP stand for and what does it do?</p>
-      <div class="quiz-options">
-        <button class="quiz-opt" onclick="answer(this,false)"><span class="opt-letter">A</span> Advanced Routing Protocol — finds the best network path</button>
-        <button class="quiz-opt" onclick="answer(this,true)"><span class="opt-letter">B</span> Address Resolution Protocol — maps IP addresses to MAC addresses</button>
-        <button class="quiz-opt" onclick="answer(this,false)"><span class="opt-letter">C</span> Address Routing Protocol — assigns IP addresses to devices</button>
-        <button class="quiz-opt" onclick="answer(this,false)"><span class="opt-letter">D</span> Automatic Reply Protocol — sends auto-responses</button>
-      </div>
-      <div class="quiz-feedback" id="fb3"></div>
-    </div>
-
-    <div class="quiz-q" data-q="4">
-      <p>Which email protocol keeps messages on the server and syncs across all devices?</p>
-      <div class="quiz-options">
-        <button class="quiz-opt" onclick="answer(this,false)"><span class="opt-letter">A</span> SMTP</button>
-        <button class="quiz-opt" onclick="answer(this,false)"><span class="opt-letter">B</span> POP3</button>
-        <button class="quiz-opt" onclick="answer(this,true)"><span class="opt-letter">C</span> IMAP</button>
-        <button class="quiz-opt" onclick="answer(this,false)"><span class="opt-letter">D</span> FTP</button>
-      </div>
-      <div class="quiz-feedback" id="fb4"></div>
-    </div>
-
-    <div class="quiz-q" data-q="5">
-      <p>The OSI model has how many layers?</p>
-      <div class="quiz-options">
-        <button class="quiz-opt" onclick="answer(this,false)"><span class="opt-letter">A</span> 4</button>
-        <button class="quiz-opt" onclick="answer(this,false)"><span class="opt-letter">B</span> 5</button>
-        <button class="quiz-opt" onclick="answer(this,false)"><span class="opt-letter">C</span> 6</button>
-        <button class="quiz-opt" onclick="answer(this,true)"><span class="opt-letter">D</span> 7</button>
-      </div>
-      <div class="quiz-feedback" id="fb5"></div>
-    </div>
-
-    <div class="quiz-q" data-q="6">
-      <p>UDP is preferred over TCP for video streaming because:</p>
-      <div class="quiz-options">
-        <button class="quiz-opt" onclick="answer(this,false)"><span class="opt-letter">A</span> It guarantees every packet arrives in order</button>
-        <button class="quiz-opt" onclick="answer(this,true)"><span class="opt-letter">B</span> It is faster and low-latency — speed matters more than perfect delivery</button>
-        <button class="quiz-opt" onclick="answer(this,false)"><span class="opt-letter">C</span> It uses encryption by default</button>
-        <button class="quiz-opt" onclick="answer(this,false)"><span class="opt-letter">D</span> It establishes a secure connection first</button>
-      </div>
-      <div class="quiz-feedback" id="fb6"></div>
-    </div>
-
-    <div class="quiz-q" data-q="7">
-      <p>What port does DNS use?</p>
-      <div class="quiz-options">
-        <button class="quiz-opt" onclick="answer(this,false)"><span class="opt-letter">A</span> 80</button>
-        <button class="quiz-opt" onclick="answer(this,false)"><span class="opt-letter">B</span> 25</button>
-        <button class="quiz-opt" onclick="answer(this,true)"><span class="opt-letter">C</span> 53</button>
-        <button class="quiz-opt" onclick="answer(this,false)"><span class="opt-letter">D</span> 443</button>
-      </div>
-      <div class="quiz-feedback" id="fb7"></div>
-    </div>
-
-    <div class="quiz-q" data-q="8">
-      <p>In token-passing protocol, a node can transmit data when:</p>
-      <div class="quiz-options">
-        <button class="quiz-opt" onclick="answer(this,false)"><span class="opt-letter">A</span> The master node sends a poll message</button>
-        <button class="quiz-opt" onclick="answer(this,false)"><span class="opt-letter">B</span> No other device is currently transmitting</button>
-        <button class="quiz-opt" onclick="answer(this,true)"><span class="opt-letter">C</span> It holds the token</button>
-        <button class="quiz-opt" onclick="answer(this,false)"><span class="opt-letter">D</span> It detects a collision on the channel</button>
-      </div>
-      <div class="quiz-feedback" id="fb8"></div>
-    </div>
-
-    <div class="quiz-q" data-q="9">
-      <p>TCP flow control prevents the sender from overwhelming the receiver using a:</p>
-      <div class="quiz-options">
-        <button class="quiz-opt" onclick="answer(this,false)"><span class="opt-letter">A</span> Checksum</button>
-        <button class="quiz-opt" onclick="answer(this,false)"><span class="opt-letter">B</span> Congestion window</button>
-        <button class="quiz-opt" onclick="answer(this,true)"><span class="opt-letter">C</span> Sliding window (receiver buffer size)</button>
-        <button class="quiz-opt" onclick="answer(this,false)"><span class="opt-letter">D</span> Token frame</button>
-      </div>
-      <div class="quiz-feedback" id="fb9"></div>
-    </div>
-
-    <div class="quiz-q" data-q="10">
-      <p>The maximum transmission unit (MTU) of Ethernet is:</p>
-      <div class="quiz-options">
-        <button class="quiz-opt" onclick="answer(this,false)"><span class="opt-letter">A</span> 512 bytes</button>
-        <button class="quiz-opt" onclick="answer(this,false)"><span class="opt-letter">B</span> 64 bytes</button>
-        <button class="quiz-opt" onclick="answer(this,true)"><span class="opt-letter">C</span> 1500 bytes</button>
-        <button class="quiz-opt" onclick="answer(this,false)"><span class="opt-letter">D</span> 9000 bytes</button>
-      </div>
-      <div class="quiz-feedback" id="fb10"></div>
-    </div>
-
-    <div class="quiz-score" id="quizScore">
-      <div class="score-num" id="scoreNum">0/10</div>
-      <p id="scoreMsg" style="color:var(--muted);font-size:16px;margin:8px 0 24px;line-height:1.5"></p>
-      <button class="btn btn-primary" onclick="resetQuiz()">Try Again</button>
-    </div>
-
-    <div class="quiz-nav" id="quizNav">
-      <button class="btn btn-primary" id="nextBtn" onclick="nextQ()" disabled>Next →</button>
-      <span class="quiz-counter" id="qCounter">Question 1 of 10</span>
-    </div>
-  </div>
-</section>
-
-<!-- FOOTER -->
-<div style="padding:48px 20px;border-top:1px solid var(--border);text-align:center">
-  <p style="font-family:'Space Mono',monospace;font-size:11px;color:var(--muted);letter-spacing:2px">DATA NETWORKS · LESSONS 1–5 · STUDY COMPLETE</p>
-  <p style="color:var(--muted);font-size:13px;margin-top:8px">Based on: Computer Networking: A Top-Down Approach. 7th ed. — Kurose & Ross</p>
-</div>
-
-</div><!-- /main -->
-
-<button id="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
 
 <script>
-// ── MOBILE SIDEBAR ──
-function toggleSidebar() {
-  const sidebar = document.getElementById('sidebar');
-  const overlay = document.getElementById('overlay');
-  const hamburger = document.getElementById('hamburger');
-  const isOpen = sidebar.classList.toggle('open');
-  overlay.classList.toggle('show', isOpen);
-  hamburger.classList.toggle('open', isOpen);
-  document.body.style.overflow = isOpen ? 'hidden' : '';
+const careers = [
+  {
+    id:'frontend', emoji:'🖥️', title:'Frontend Developer',
+    sub:'Build everything users see and touch', category:['creative'],
+    color:'#7c5cfc', badge:'Visual', badgeBg:'rgba(124,92,252,0.15)', badgeColor:'#a58aff',
+    salary:'$80k–$140k', salaryNum:110, role:'Specialization',
+    hotness: false,
+    desc:'Frontend developers craft the visual experience of the web — the buttons you tap, the animations that delight you, the layouts that just feel right. If you love design and want your work to be seen by millions, this is your path.',
+    skills:['HTML, CSS & JavaScript','React, Vue, or Svelte','Responsive & accessible design','Browser performance optimization'],
+    day:[
+      {time:'9:00am', task:'Review designer mockups, plan implementation'},
+      {time:'10:30am', task:'Build a new product page component in React'},
+      {time:'2:00pm', task:'Fix a bug on mobile Safari (classic)'},
+      {time:'4:00pm', task:'Ship a feature, watch it go live instantly'},
+    ],
+    searchQuery:'How do I become a frontend developer?'
+  },
+  {
+    id:'backend', emoji:'⚙️', title:'Backend Developer',
+    sub:'Power the engines behind every app', category:['analytical','systems'],
+    color:'#00d2ff', badge:'Logical', badgeBg:'rgba(0,210,255,0.1)', badgeColor:'#00d2ff',
+    salary:'$90k–$150k', salaryNum:120, role:'Specialization',
+    desc:'Backend developers build the invisible machinery that makes apps work. When you log into Instagram, a backend server checks your password, finds your posts, and sends them to your screen in milliseconds. That\'s backend magic.',
+    skills:['Python, Node.js, Java, or Go','SQL & NoSQL databases','REST APIs & system design','Cloud platforms (AWS, GCP)'],
+    day:[
+      {time:'9:00am', task:'Review overnight error logs'},
+      {time:'10:00am', task:'Design a new API endpoint for the mobile team'},
+      {time:'1:30pm', task:'Optimise a database query that was too slow'},
+      {time:'3:30pm', task:'Code review for a teammate\'s PR'},
+    ],
+    searchQuery:'What does a backend developer build?'
+  },
+  {
+    id:'fullstack', emoji:'🔀', title:'Full-Stack Developer',
+    sub:'Master both front and back end', category:['creative','analytical'],
+    color:'#ff6b6b', badge:'Versatile', badgeBg:'rgba(255,107,107,0.1)', badgeColor:'#ff8e8e',
+    salary:'$90k–$155k', salaryNum:125, role:'Specialization',
+    desc:'Full-stack devs can build an entire product alone — the user interface AND the server. Startups love them. If you like owning things end-to-end and wearing many hats, this is your role.',
+    skills:['Frontend: React + CSS','Backend: Node.js or Python','Databases & authentication','Deployment & DevOps basics'],
+    day:[
+      {time:'9:00am', task:'Fix a frontend bug from yesterday'},
+      {time:'11:00am', task:'Build the backend for a new feature'},
+      {time:'2:00pm', task:'Connect front to back, test it end-to-end'},
+      {time:'4:00pm', task:'Deploy to production. Done. ✓'},
+    ],
+    searchQuery:'How to become a full-stack developer?'
+  },
+  {
+    id:'mobile', emoji:'📱', title:'Mobile Developer',
+    sub:'Build apps that live in pockets', category:['creative'],
+    color:'#ffd166', badge:'Apps', badgeBg:'rgba(255,209,102,0.1)', badgeColor:'#ffd166',
+    salary:'$90k–$155k', salaryNum:120, role:'Specialization',
+    desc:'Mobile devs build the apps on your phone. TikTok, Spotify, Google Maps — all built by mobile engineers. You choose iOS (Apple) or Android, or go cross-platform and build for both at once.',
+    skills:['Swift (iOS) or Kotlin (Android)','React Native or Flutter','App Store submission process','Touch UX & offline-first design'],
+    day:[
+      {time:'9:00am', task:'Test new push notification feature on real devices'},
+      {time:'11:00am', task:'Fix a crash reported from App Store reviews'},
+      {time:'2:00pm', task:'Implement a smooth scroll animation'},
+      {time:'4:30pm', task:'Submit an app update for review'},
+    ],
+    searchQuery:'What is mobile app development?'
+  },
+  {
+    id:'ai', emoji:'🤖', title:'AI / ML Engineer',
+    sub:'Teach machines to see, hear, and reason', category:['analytical','hottest'],
+    color:'#c77dff', badge:'🔥 Hottest field', badgeBg:'rgba(199,125,255,0.12)', badgeColor:'#c77dff',
+    salary:'$120k–$200k+', salaryNum:165, role:'Specialization',
+    hotness: true,
+    desc:'AI engineers are building the most transformative technology in human history. ChatGPT, Midjourney, self-driving cars, cancer detection — all built by people who once had no idea what machine learning was. The time to start is now.',
+    skills:['Python & data libraries (NumPy, Pandas)','Machine learning (PyTorch, TensorFlow)','Statistics & linear algebra','Large language models & prompt engineering'],
+    day:[
+      {time:'9:00am', task:'Train a new model on a GPU cluster'},
+      {time:'11:00am', task:'Analyse why the model underperforms on edge cases'},
+      {time:'2:00pm', task:'Experiment with a new architecture, write up findings'},
+      {time:'4:00pm', task:'Present results to the product team'},
+    ],
+    searchQuery:'How do I become an AI engineer?'
+  },
+  {
+    id:'security', emoji:'🔒', title:'Cybersecurity Engineer',
+    sub:'Protect systems from real-world attackers', category:['analytical','systems','hottest'],
+    color:'#ff6b6b', badge:'High demand', badgeBg:'rgba(255,107,107,0.1)', badgeColor:'#ff8e8e',
+    salary:'$100k–$165k', salaryNum:132, role:'Specialization',
+    hotness: true,
+    desc:'Every hospital, bank, government, and tech company needs cybersecurity engineers. Your job: think like a hacker so you can stop them. This field has a global talent shortage — meaning employers compete for you.',
+    skills:['Networking & TCP/IP fundamentals','Ethical hacking & penetration testing','Cryptography & authentication','Certifications: CompTIA Security+, CEH'],
+    day:[
+      {time:'9:00am', task:'Review overnight security alerts'},
+      {time:'10:30am', task:'Run a penetration test on a new system'},
+      {time:'2:00pm', task:'Write a vulnerability report with remediation steps'},
+      {time:'4:00pm', task:'Simulate a phishing attack to train staff'},
+    ],
+    searchQuery:'How do I get started in cybersecurity?'
+  },
+  {
+    id:'devops', emoji:'🔧', title:'DevOps Engineer',
+    sub:'Make software ship fast and run reliably', category:['systems'],
+    color:'#00d2ff', badge:'Infrastructure', badgeBg:'rgba(0,210,255,0.08)', badgeColor:'#00d2ff',
+    salary:'$100k–$160k', salaryNum:130, role:'Specialization',
+    desc:'DevOps engineers are the reason websites don\'t crash when a million people visit at once. They automate deployments, build pipelines, and manage cloud infrastructure — so developers can focus on building.',
+    skills:['Linux & command line mastery','Docker & Kubernetes (containers)','CI/CD pipelines (GitHub Actions)','Cloud: AWS, Azure, or Google Cloud'],
+    day:[
+      {time:'9:00am', task:'Check system health dashboards'},
+      {time:'10:00am', task:'Automate a manual deployment process'},
+      {time:'1:30pm', task:'Help dev team debug a production incident'},
+      {time:'3:00pm', task:'Set up auto-scaling for a new service'},
+    ],
+    searchQuery:'What does a DevOps engineer do?'
+  },
+  {
+    id:'data', emoji:'📊', title:'Data Engineer',
+    sub:'Build pipelines that move the world\'s data', category:['analytical','systems'],
+    color:'#52b788', badge:'Data infrastructure', badgeBg:'rgba(82,183,136,0.1)', badgeColor:'#74c69d',
+    salary:'$100k–$160k', salaryNum:130, role:'Specialization',
+    desc:'Data engineers build the pipelines that collect, clean, and organise massive amounts of data so companies can actually use it. Without them, all that data is just noise.',
+    skills:['SQL & Python','Apache Spark & Kafka','Data warehouses (BigQuery, Snowflake)','ETL pipeline design'],
+    day:[
+      {time:'9:00am', task:'Fix a broken data pipeline from overnight'},
+      {time:'11:00am', task:'Build ingestion pipeline for a new data source'},
+      {time:'2:00pm', task:'Optimise a slow SQL query costing $1000/month'},
+      {time:'4:00pm', task:'Work with data scientists on schema design'},
+    ],
+    searchQuery:'What is a data engineer?'
+  },
+  {
+    id:'gamedev', emoji:'🎮', title:'Game Developer',
+    sub:'Build worlds people escape into', category:['creative'],
+    color:'#f4a261', badge:'Creative', badgeBg:'rgba(244,162,97,0.1)', badgeColor:'#f4a261',
+    salary:'$70k–$140k', salaryNum:105, role:'Specialization',
+    desc:'Game developers build the interactive worlds people love. Whether it\'s a tiny indie mobile game or a AAA studio blockbuster, game dev blends creativity, engineering, and artistry unlike any other field.',
+    skills:['C++ or C# programming','Unity or Unreal Engine','3D math, physics, collision detection','Game design & playtesting principles'],
+    day:[
+      {time:'9:00am', task:'Playtest yesterday\'s new level, find bugs'},
+      {time:'11:00am', task:'Implement enemy AI pathfinding'},
+      {time:'2:00pm', task:'Work with artists to integrate new character animations'},
+      {time:'4:00pm', task:'Profile game performance, fix frame rate drops'},
+    ],
+    searchQuery:'How do I become a game developer?'
+  },
+  {
+    id:'embedded', emoji:'🔌', title:'Embedded Systems Eng.',
+    sub:'Write code that runs on physical hardware', category:['systems','analytical'],
+    color:'#ffd166', badge:'Hardware + Software', badgeBg:'rgba(255,209,102,0.1)', badgeColor:'#ffd166',
+    salary:'$90k–$150k', salaryNum:120, role:'Specialization',
+    desc:'Embedded engineers write code for hardware — your car\'s computer, a medical pacemaker, drones, satellites. You work right at the edge where software meets the physical world. Robotics, IoT, aerospace.',
+    skills:['C & C++ (low-level programming)','Microcontrollers (Arduino, STM32)','Real-time operating systems','Electronics & circuit basics'],
+    day:[
+      {time:'9:00am', task:'Test firmware on a physical circuit board'},
+      {time:'11:00am', task:'Debug a sensor reading issue with an oscilloscope'},
+      {time:'2:00pm', task:'Optimise code for a chip with 64KB of RAM'},
+      {time:'4:00pm', task:'Document hardware-software interface spec'},
+    ],
+    searchQuery:'What is embedded systems engineering?'
+  },
+];
+
+const salaryData = [
+  {label:'AI / ML Engineer', val:165, color:'#c77dff'},
+  {label:'Full-Stack Dev', val:125, color:'#ff6b6b'},
+  {label:'Cybersecurity', val:132, color:'#ff8e8e'},
+  {label:'Backend Dev', val:120, color:'#00d2ff'},
+  {label:'Mobile Dev', val:120, color:'#ffd166'},
+  {label:'DevOps', val:130, color:'#00d2ff'},
+  {label:'Data Engineer', val:130, color:'#74c69d'},
+  {label:'Frontend Dev', val:110, color:'#a58aff'},
+  {label:'Embedded Sys.', val:120, color:'#ffd166'},
+  {label:'Game Dev', val:105, color:'#f4a261'},
+];
+
+const quizMatches = {
+  frontend: { title:'Frontend Developer', desc:'You love making things beautiful. Frontend dev is your calling — turning design into living, breathing interfaces that millions of people interact with every day.', cta:'Explore Frontend' },
+  backend:  { title:'Backend Developer', desc:'You think in systems and logic. Backend engineering gives you the deep satisfaction of solving hard problems that most users never see — but always rely on.', cta:'Explore Backend' },
+  gamedev:  { title:'Game Developer', desc:'You want to create worlds. Game development combines creative storytelling, artistic vision, and serious engineering challenges. There\'s nothing quite like seeing someone play something you built.', cta:'Explore Game Dev' },
+  ai:       { title:'AI / ML Engineer', desc:'You\'re fascinated by intelligence itself. AI engineering is the most exciting frontier in tech right now — and the engineers building it are writing history.', cta:'Explore AI Engineering' },
+  security: { title:'Cybersecurity Engineer', desc:'You think like an adversary. That mindset is exactly what cybersecurity needs — people who can anticipate attacks before they happen. High demand, high stakes, high pay.', cta:'Explore Cybersecurity' },
+  mobile:   { title:'Mobile Developer', desc:'You want your work in people\'s hands — literally. Mobile apps are how billions of people experience the internet. Build the next app people can\'t put down.', cta:'Explore Mobile Dev' },
+};
+
+function buildGrid() {
+  const grid = document.getElementById('careers-grid');
+  careers.forEach(c => {
+    const div = document.createElement('div');
+    div.className = 'career-card';
+    div.dataset.category = c.category.join(' ');
+    div.style.setProperty('--card-color', c.color);
+    div.innerHTML = `
+      <div class="card-top">
+        <span class="card-emoji">${c.emoji}</span>
+        <span class="card-badge" style="background:${c.badgeBg};color:${c.badgeColor};border-color:${c.color}33">${c.badge}</span>
+      </div>
+      <div class="card-title">${c.title}</div>
+      <div class="card-sub">${c.sub}</div>
+      <div class="card-salary">${c.salary} / year</div>
+      <div class="card-tags">
+        ${c.category.map(t=>`<span class="tag">${t}</span>`).join('')}
+      </div>
+    `;
+    div.onclick = () => openModal(c.id);
+    grid.appendChild(div);
+  });
 }
 
-function closeSidebar() {
-  document.getElementById('sidebar').classList.remove('open');
-  document.getElementById('overlay').classList.remove('show');
-  document.getElementById('hamburger').classList.remove('open');
+function buildSalaryChart() {
+  const chart = document.getElementById('bar-chart');
+  const max = Math.max(...salaryData.map(d=>d.val));
+  salaryData.sort((a,b)=>b.val-a.val).forEach(d => {
+    const pct = Math.round(d.val/max*100);
+    const row = document.createElement('div');
+    row.className = 'bar-row';
+    row.innerHTML = `
+      <div class="bar-label">${d.label}</div>
+      <div class="bar-track"><div class="bar-fill" data-pct="${pct}" style="background:${d.color}"></div></div>
+      <div class="bar-val">~$${d.val}k</div>
+    `;
+    chart.appendChild(row);
+  });
+}
+
+function animateBars() {
+  document.querySelectorAll('.bar-fill').forEach(el => {
+    el.style.width = el.dataset.pct + '%';
+  });
+}
+
+function filterCards(cat, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.career-card').forEach(card => {
+    if (cat === 'all' || card.dataset.category.includes(cat)) {
+      card.classList.remove('hidden');
+    } else {
+      card.classList.add('hidden');
+    }
+  });
+}
+
+function selectQuiz(el, match) {
+  document.querySelectorAll('.quiz-card').forEach(c=>c.classList.remove('selected'));
+  el.classList.add('selected');
+  const m = quizMatches[match];
+  const res = document.getElementById('quiz-result');
+  res.style.display = 'block';
+  res.innerHTML = `
+    <div style="font-family:var(--mono);font-size:10px;color:var(--accent);letter-spacing:0.15em;text-transform:uppercase;margin-bottom:0.75rem;">// your match</div>
+    <div style="font-family:'Clash Display',sans-serif;font-size:1.5rem;font-weight:700;margin-bottom:0.5rem;">${m.title}</div>
+    <p style="color:var(--muted);font-size:14px;line-height:1.6;margin-bottom:1.25rem;">${m.desc}</p>
+    <button class="btn-primary" style="font-size:13px;padding:10px 22px;" onclick="openModal('${match}')">${m.cta} →</button>
+  `;
+  res.scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+
+function openModal(id) {
+  const c = careers.find(x=>x.id===id);
+  document.getElementById('m-emoji').textContent = c.emoji;
+  document.getElementById('m-title').textContent = c.title;
+  document.getElementById('m-role').textContent = c.role + ' · ' + (c.category.join(', '));
+  document.getElementById('m-salary').innerHTML = `<span class="salary-chip">${c.salary}/year</span>`;
+  document.getElementById('m-desc').textContent = c.desc;
+  document.getElementById('m-skills').innerHTML = c.skills.map(s=>`<li>${s}</li>`).join('');
+  document.getElementById('m-day').innerHTML = c.day.map(d=>`<div class="dil-item"><span class="dil-time">${d.time}</span><span>${d.task}</span></div>`).join('');
+  document.getElementById('m-learn').onclick = () => sendPrompt(c.searchQuery);
+  document.getElementById('modal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('modal').classList.remove('open');
   document.body.style.overflow = '';
 }
 
-// ── NAV ──
-function navTo(id) {
-  const el = document.getElementById(id);
-  if (el) {
-    const isMobile = window.innerWidth <= 768;
-    const offset = isMobile ? 64 : 0;
-    const top = el.getBoundingClientRect().top + window.scrollY - offset;
-    window.scrollTo({ top, behavior: 'smooth' });
-  }
-  closeSidebar();
-}
+document.addEventListener('keydown', e => { if(e.key==='Escape') closeModal(); });
 
-// ── PROGRESS + ACTIVE NAV ──
-window.addEventListener('scroll', () => {
-  const scrollTop = window.scrollY;
-  const docH = document.body.scrollHeight - window.innerHeight;
-  document.getElementById('progFill').style.width = (docH > 0 ? (scrollTop / docH) * 100 : 0) + '%';
-
-  document.getElementById('back-top').classList.toggle('visible', scrollTop > 400);
-
-  const sections = ['hero','l1','l2','l3','l4','l5','quiz'];
-  let current = 'hero';
-  const offset = window.innerWidth <= 768 ? 80 : 200;
-  sections.forEach(id => {
-    const el = document.getElementById(id);
-    if (el && el.getBoundingClientRect().top < offset) current = id;
-  });
-  document.querySelectorAll('.nav-item').forEach((item, i) => {
-    item.classList.toggle('active', sections[i] === current);
-  });
-}, { passive: true });
-
-// ── INTERSECTION OBSERVER ──
 const observer = new IntersectionObserver((entries) => {
-  entries.forEach((entry, i) => {
+  entries.forEach(entry => {
     if (entry.isIntersecting) {
-      setTimeout(() => entry.target.classList.add('visible'), i * 60);
+      entry.target.classList.add('visible');
+      if (entry.target.id === 'salaries') setTimeout(animateBars, 300);
+      entry.target.querySelectorAll('.tl-item').forEach((item, i) => {
+        setTimeout(()=>item.classList.add('visible'), i*150);
+      });
     }
   });
-}, { threshold: 0.05, rootMargin: '0px 0px -20px 0px' });
+}, { threshold: 0.1 });
 
-document.querySelectorAll('.concept-card').forEach(card => {
-  if (window.innerWidth > 768) observer.observe(card);
-  else card.classList.add('visible');
-});
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
-// ── OSI INFO ──
-const osiData = {
-  7: { title: "Layer 7 — Application", desc: "Provides network services directly to user applications. Enables web browsing, email, file transfer, and remote access. Protocols: HTTP, FTP, SMTP, DNS." },
-  6: { title: "Layer 6 — Presentation", desc: "Translates data into a format the application can understand. Handles encryption (SSL/TLS), decryption, and compression. Examples: JPEG, ASCII, SSL/TLS." },
-  5: { title: "Layer 5 — Session", desc: "Manages communication sessions between applications — establishing, maintaining, and terminating them. Example: RPC (Remote Procedure Call)." },
-  4: { title: "Layer 4 — Transport", desc: "Provides end-to-end communication between applications. Handles segmentation, reassembly, error detection, and flow control. Protocols: TCP (reliable), UDP (fast)." },
-  3: { title: "Layer 3 — Network", desc: "Routes packets between different networks using IP addresses. Determines the best path for data delivery. Devices: Routers. Protocols: IP, OSPF, BGP." },
-  2: { title: "Layer 2 — Data Link", desc: "Transfers frames between adjacent devices on the same network link. Uses MAC addresses. Handles error detection, flow control, and framing. Devices: Switches." },
-  1: { title: "Layer 1 — Physical", desc: "Transmits raw bits over the physical medium — electrical signals, light pulses, or radio waves. Deals with cables, Wi-Fi signals, and hardware specifications." }
-};
-
-function showOSI(n) {
-  const info = document.getElementById('osiInfo');
-  document.getElementById('osiTitle').textContent = osiData[n].title;
-  document.getElementById('osiDesc').textContent = osiData[n].desc;
-  info.style.display = 'block';
-  info.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-}
-
-// ── QUIZ ──
-let currentQ = 1, score = 0, answered = false;
-const totalQ = 10;
-
-const explanations = {
-  1: "A router connects multiple networks and uses IP addresses (Layer 3) to determine the best path for packets. Switches use MAC addresses within the same network.",
-  2: "TCP uses a 3-way handshake (SYN → SYN-ACK → ACK) to establish a reliable connection before data is exchanged. The 4-way handshake is used to terminate the connection.",
-  3: "ARP (Address Resolution Protocol) resolves IP addresses to MAC addresses on a LAN. Devices on a local network communicate using MAC addresses, not IPs.",
-  4: "IMAP (port 143) keeps email on the server and syncs across all devices. POP3 downloads and removes from the server. SMTP only sends email.",
-  5: "The OSI model has exactly 7 layers: Physical, Data Link, Network, Transport, Session, Presentation, Application.",
-  6: "UDP is connectionless and has low latency. For streaming, a slightly dropped frame is better than buffering — speed matters more than perfection.",
-  7: "DNS uses port 53 to translate domain names into IP addresses. HTTP uses 80, SMTP uses 25, and HTTPS uses 443.",
-  8: "In token-passing, only the node currently holding the token frame has permission to transmit. This prevents collisions entirely.",
-  9: "TCP flow control uses a sliding window — the receiver tells the sender how much buffer space it has available. If the buffer fills, window size = 0 and transmission pauses.",
-  10: "Ethernet's maximum transmission unit (MTU) is 1500 bytes. This is the maximum size of the data field in an Ethernet frame."
-};
-
-function answer(btn, isCorrect) {
-  if (answered) return;
-  answered = true;
-  const opts = btn.closest('.quiz-options').querySelectorAll('.quiz-opt');
-  opts.forEach(o => o.style.pointerEvents = 'none');
-  const fb = document.getElementById('fb' + currentQ);
-  if (isCorrect) {
-    btn.classList.add('correct');
-    score++;
-    fb.className = 'quiz-feedback show correct-fb';
-    fb.textContent = '✓ Correct! ' + explanations[currentQ];
-  } else {
-    btn.classList.add('wrong');
-    fb.className = 'quiz-feedback show wrong-fb';
-    fb.textContent = '✗ Not quite. ' + explanations[currentQ];
-    opts.forEach(o => { if (o.onclick.toString().includes('true')) o.classList.add('correct'); });
-  }
-  document.getElementById('nextBtn').disabled = false;
-  fb.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-}
-
-function nextQ() {
-  if (currentQ >= totalQ) { showScore(); return; }
-  document.querySelector(`.quiz-q[data-q="${currentQ}"]`).classList.remove('active');
-  currentQ++;
-  const next = document.querySelector(`.quiz-q[data-q="${currentQ}"]`);
-  next.classList.add('active');
-  answered = false;
-  document.getElementById('nextBtn').disabled = true;
-  document.getElementById('nextBtn').textContent = currentQ === totalQ ? 'Finish ✓' : 'Next →';
-  document.getElementById('qCounter').textContent = `Question ${currentQ} of ${totalQ}`;
-  next.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-}
-
-function showScore() {
-  document.querySelectorAll('.quiz-q').forEach(q => q.style.display = 'none');
-  document.getElementById('quizNav').style.display = 'none';
-  const scoreEl = document.getElementById('quizScore');
-  scoreEl.classList.add('show');
-  document.getElementById('scoreNum').textContent = score + '/10';
-  const msgs = ['Keep studying — review the lessons above! 📚', 'Good start — review a few more concepts! 🙌', 'Solid work — nearly there! 💪', 'Excellent! You know your networks! 🎉'];
-  document.getElementById('scoreMsg').textContent = msgs[score <= 3 ? 0 : score <= 5 ? 1 : score <= 8 ? 2 : 3];
-}
-
-function resetQuiz() {
-  currentQ = 1; score = 0; answered = false;
-  document.querySelectorAll('.quiz-q').forEach(q => { q.style.display = ''; q.classList.remove('active'); });
-  document.querySelector('.quiz-q[data-q="1"]').classList.add('active');
-  document.querySelectorAll('.quiz-opt').forEach(o => { o.classList.remove('correct','wrong'); o.style.pointerEvents = ''; });
-  document.querySelectorAll('.quiz-feedback').forEach(f => f.className = 'quiz-feedback');
-  document.getElementById('quizScore').classList.remove('show');
-  document.getElementById('quizNav').style.display = '';
-  document.getElementById('nextBtn').disabled = true;
-  document.getElementById('nextBtn').textContent = 'Next →';
-  document.getElementById('qCounter').textContent = 'Question 1 of 10';
-}
+buildGrid();
+buildSalaryChart();
 </script>
 </body>
 </html>
